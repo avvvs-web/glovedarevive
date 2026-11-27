@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { medicalDisclaimer, site } from "@/content/site";
 import { getPublishedClinics } from "@/lib/clinics";
-import { HeritageSeal, Logo } from "./brand";
+import { HeritageSeal, IsoBadge, Logo } from "./brand";
 
 async function Year() {
   "use cache";
@@ -50,8 +49,8 @@ export async function SiteFooter() {
             An Ayur-Medi cosmetic clinic franchise from the house of {site.legalParent}, practising Ayurveda in Kozhikode since {site.founded}.
           </p>
           <div className="flex items-center gap-4">
-            <HeritageSeal className="w-12" />
-            <Image src="/images/iso-certified.png" alt="ISO certified" width={168} height={78} className="h-9 w-auto rounded-field bg-paper p-1" />
+            <HeritageSeal className="w-14 text-on-ink" />
+            <IsoBadge className="size-16 text-on-ink" />
           </div>
         </div>
 
