@@ -42,6 +42,15 @@ async function connect(): Promise<Db> {
   const dataDir = path.join(process.cwd(), ".data", "pglite");
   if (persistent) mkdirSync(path.dirname(dataDir), { recursive: true });
   const client = persistent ? new PGlite(dataDir) : new PGlite();
+  if (persistent) {
+    // `next dev` restarts its server process when next.config changes. Close the
+    // database first, or the files in .data are left half-written and fail to open.
+    const close = () => {
+      client.close().finally(() => process.exit(0));
+    };
+    process.once("SIGTERM", close);
+    process.once("SIGINT", close);
+  }
   const db = drizzle(client, { schema });
   await migrate(db, { migrationsFolder: path.join(process.cwd(), "drizzle") });
   await seed(db);

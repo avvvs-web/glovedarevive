@@ -9,6 +9,9 @@ import { site } from "@/content/site";
 import { categories, getTreatment, shortName, treatments } from "@/content/treatments";
 import { faqLd, pageMetadata, treatmentLd } from "@/lib/seo";
 
+// Every treatment is prerendered; an unknown slug renders a 404 on request.
+export const instant = false;
+
 export function generateStaticParams() {
   return treatments.map((t) => ({ slug: t.slug }));
 }
@@ -122,7 +125,7 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
               <h2 id="related-title">More {categories[t.category].label.toLowerCase()} treatments</h2>
               <TextLink href="/treatments">See all treatments</TextLink>
             </div>
-            <div className="grid gap-x-[var(--gap-columns)] gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-x-[var(--gap-columns)] gap-y-16 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
               {related.map((r) => (
                 <TreatmentCard key={r.slug} t={r} />
               ))}

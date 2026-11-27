@@ -2,14 +2,13 @@
 
 import clsx from "clsx";
 import { useEffect, useState } from "react";
-import { site } from "@/content/site";
 
 /**
  * The sticky booking bar (the draw's action placement for a "book" page):
  * call or WhatsApp the clinic from anywhere on the page. It slides in once
  * the first screen has scrolled past, so it never covers the hero's own booking.
  */
-export function BookingBar() {
+export function BookingBar({ clinicName, phone, whatsapp }: { clinicName: string; phone: string; whatsapp: string }) {
   const [shown, setShown] = useState(false);
   useEffect(() => {
     let frame = 0;
@@ -24,7 +23,8 @@ export function BookingBar() {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
-  const text = encodeURIComponent("Hi Gloveda Revive, I'd like to book a treatment.");
+  const text = encodeURIComponent(`Hi ${clinicName}, I'd like to book a treatment.`);
+  const tel = phone.replace(/\s/g, "");
   return (
     <aside
       aria-label="Book a visit"
@@ -36,17 +36,17 @@ export function BookingBar() {
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
       <div className="container flex items-center justify-between gap-4 py-3">
-        <p className="hidden text-sm text-on-ink-muted sm:block">Book a doctor-led treatment at the Kannur clinic.</p>
+        <p className="hidden text-sm text-on-ink-muted sm:block">Book a doctor-led treatment at {clinicName}.</p>
         <div className="flex w-full gap-3 sm:w-auto">
           <a
-            href={`tel:${site.phoneE164}`}
+            href={`tel:${tel}`}
             className="inline-flex min-h-11 flex-1 items-center justify-center rounded-card border border-ink-rule px-5 text-sm font-semibold text-on-ink transition-colors duration-[var(--dur-short)] hover:border-teal active:translate-y-px sm:flex-none"
           >
             <span className="sm:hidden">Call</span>
-            <span className="hidden sm:inline">Call {site.phone}</span>
+            <span className="hidden sm:inline">Call {phone}</span>
           </a>
           <a
-            href={`https://wa.me/${site.whatsapp}?text=${text}`}
+            href={`https://wa.me/${whatsapp}?text=${text}`}
             target="_blank"
             rel="noopener"
             className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-card border border-teal bg-teal whitespace-nowrap px-5 text-sm font-semibold text-ink transition-colors duration-[var(--dur-short)] hover:bg-on-ink active:translate-y-px sm:flex-none"

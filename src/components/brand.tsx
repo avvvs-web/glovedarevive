@@ -2,14 +2,13 @@ import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 
-/** Full logo lockup: the "g" mark and the GLOVEDA revive wordmark, from the brochure artwork. */
+/** The official stacked logo (g mark over GLOVEDA over revive), supplied by the client. */
 export function Logo({ tone = "on-ink", size = "md", className }: { tone?: "on-ink" | "on-paper"; size?: "md" | "lg"; className?: string }) {
   const color = tone === "on-ink" ? "white" : "dark";
-  const h = size === "lg" ? "h-12 sm:h-14" : "h-9";
+  const h = size === "lg" ? "h-14 sm:h-16" : "h-11";
   return (
-    <Link href="/" aria-label="Gloveda Revive home" className={clsx("inline-flex items-center gap-3", className)}>
-      <Image src={`/brand/g-mark-${color}.png`} alt="" width={394} height={644} className={clsx(h, "w-auto")} priority />
-      <Image src={`/brand/wordmark-${color}.png`} alt="Gloveda Revive" width={241} height={88} className={clsx(h, "w-auto")} priority />
+    <Link href="/" aria-label="Gloveda Revive home" className={clsx("inline-flex items-center", className)}>
+      <Image src={`/brand/logo-stacked-${color}.png`} alt="Gloveda Revive" width={262} height={168} className={clsx(h, "w-auto")} priority />
     </Link>
   );
 }

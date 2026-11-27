@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { animateSwap } from "./motion";
 
 type MenuItem = { slug: string; name: string; summary: string; price?: number };
 type MenuGroup = { key: string; label: string; items: MenuItem[] };
@@ -12,6 +13,15 @@ type MenuGroup = { key: string; label: string; items: MenuItem[] };
  */
 export function TreatmentMenu({ groups }: { groups: MenuGroup[] }) {
   const [active, setActive] = useState(0);
+  const panelsRef = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    animateSwap(panelsRef.current?.querySelector<HTMLElement>(`[data-panel="${active}"] ul`) ?? null, true);
+  }, [active]);
   return (
     <div className="grid gap-10">
       <fieldset className="flex flex-wrap gap-2">
@@ -37,9 +47,10 @@ export function TreatmentMenu({ groups }: { groups: MenuGroup[] }) {
           </span>
         ))}
       </fieldset>
+      <div ref={panelsRef} className="grid">
       {groups.map(({ key, ...g }, i) => (
-        <div key={key} id={`menu-panel-${key}`} hidden={i !== active} className="grid gap-6">
-        <ul className="border-t border-rule">
+        <div key={key} id={`menu-panel-${key}`} data-panel={i} hidden={i !== active} className="grid gap-6">
+        <ul className="border-t border-rule" data-reveal>
           {g.items.map((t) => (
             <li key={t.slug} className="group relative grid gap-2 border-b border-rule py-6 md:grid-cols-12 md:gap-[var(--gap-columns)]">
               <h3 className="text-title md:col-span-5">
@@ -59,6 +70,7 @@ export function TreatmentMenu({ groups }: { groups: MenuGroup[] }) {
         </Link>
         </div>
       ))}
+      </div>
     </div>
   );
 }

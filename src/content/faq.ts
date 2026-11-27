@@ -56,6 +56,30 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Can I open a Gloveda Revive centre?",
-    a: "Yes. Gloveda Revive partners with clinic owners, salons, spas and wellness centres. Send the partner form on the Partner page and our team will contact you.",
+    a: "Yes. Gloveda Revive partners with clinic owners, salons, spas and wellness centres. Send the partnership form on the home page and our team will contact you.",
+  },
+];
+
+/** Questions partners (clinic owners, salons, spas) ask. Shown on the partnership home page. */
+export const partnerFaqs: { q: string; a: string }[] = [
+  {
+    q: "Who can become a Gloveda Revive partner?",
+    a: "Clinic owners who want to run a full Gloveda Revive clinic, salons and spas adding a Revive treatment room, Ayurveda and wellness centres, and hospitals or polyclinics offering Ayurvedic skin and hair care.",
+  },
+  {
+    q: "What does a Gloveda Revive partner receive?",
+    a: "Proprietary Ayurvedic formulations from the AVVS manufacturing unit, SOPs with doctor-supported protocols, staff training and operations support, the Gloveda brand, and retail products for clients' home care.",
+  },
+  {
+    q: "How much does a Gloveda Revive partnership cost?",
+    a: "It depends on the format (a full clinic or a treatment room) and your location. After a first conversation, our team shares the partnership model, costs and timelines for your site.",
+  },
+  {
+    q: "How is Gloveda Revive different from Gloveda Experience?",
+    a: "Both brands use the same Ayurvedic heritage and formulations. Gloveda Experience runs luxury treatment centres inside premium resorts. Gloveda Revive is a neighbourhood clinic with accessible pricing, built for regular visits.",
+  },
+  {
+    q: "How do I start a partnership?",
+    a: "Send the partnership form on this page or call +91 90744 19074. Our team will contact you to understand your location and plans.",
   },
 ];

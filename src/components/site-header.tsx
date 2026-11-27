@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { nav } from "@/content/nav";
-import { site } from "@/content/site";
 import { Logo } from "./brand";
 
 /**
- * Masthead: the wordmark large and centred over a hairline, the clinic's
- * phone and the booking link at the edges, the page links in one row beneath.
+ * Masthead: the logo large and centred over a hairline, the clinic finder
+ * and the partnership action at the edges, the page links in one row beneath.
  * Under 60rem the links go behind a menu button.
  */
 export function SiteHeader() {
@@ -30,16 +29,19 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="container grid grid-cols-[1fr_auto_1fr] items-center gap-6 py-4">
-        <a href={`tel:${site.phoneE164}`} className="hidden text-sm text-on-ink-muted hover:text-on-ink lg:block">
-          {site.phone}
-        </a>
+        <Link
+          href="/clinics"
+          className="hidden min-h-11 items-center justify-self-start rounded-card border border-ink-rule px-5 text-sm font-semibold text-on-ink transition-colors duration-[var(--dur-short)] hover:border-teal lg:inline-flex"
+        >
+          Book a treatment
+        </Link>
         <Logo size="lg" className="col-start-1 justify-self-start lg:col-start-2 lg:justify-self-center" />
         <div className="col-start-3 flex items-center justify-end gap-3">
           <Link
-            href="/contact"
+            href="/#partner"
             className="hidden min-h-11 items-center rounded-card border border-teal px-5 text-sm font-semibold text-on-ink transition-colors duration-[var(--dur-short)] hover:bg-teal hover:text-ink focus-visible:outline-teal sm:inline-flex"
           >
-            Book a visit
+            Partner with us
           </Link>
           <button
             type="button"
@@ -74,7 +76,7 @@ export function SiteHeader() {
 
       <nav id="mobile-nav" aria-label="Mobile" hidden={!open} className="border-t border-ink-rule lg:hidden">
         <ul className="container grid py-2">
-          {[...nav, { href: "/contact", label: "Book a visit" }].map((item) => (
+          {[...nav, { href: "/#partner", label: "Partner with us" }].map((item) => (
             <li key={item.href} className="border-b border-ink-rule last:border-0">
               <Link href={item.href} onClick={() => setOpen(false)} className="block py-4 font-display text-2xl text-on-ink">
                 {item.label}
@@ -82,9 +84,9 @@ export function SiteHeader() {
             </li>
           ))}
           <li className="py-4">
-            <a href={`tel:${site.phoneE164}`} className="text-on-ink-muted">
-              Call {site.phone}
-            </a>
+            <Link href="/clinics" onClick={() => setOpen(false)} className="text-on-ink-muted">
+              Book a treatment at a clinic near you
+            </Link>
           </li>
         </ul>
       </nav>

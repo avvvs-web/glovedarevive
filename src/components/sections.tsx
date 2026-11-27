@@ -2,7 +2,7 @@ import Image from "next/image";
 import { faqs as allFaqs } from "@/content/faq";
 import { site } from "@/content/site";
 import { shortName, treatments } from "@/content/treatments";
-import { getPublishedClinics } from "@/lib/clinics";
+import { formatAddress, formatHours, getPublishedClinics, type PublicClinic } from "@/lib/clinics";
 import { EnquiryForm } from "./enquiry-form";
 import { SectionHead } from "./ui";
 
@@ -23,7 +23,7 @@ export function FaqRows({
   headless?: boolean;
 }) {
   const list = (
-    <div className="border-t border-rule">
+    <div className="border-t border-rule" data-reveal>
       {items.map((f) => (
         <details key={f.q} className="group border-b border-rule [&_summary::-webkit-details-marker]:hidden">
           <summary className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-6 py-5 transition-colors duration-[var(--dur-short)] hover:text-accent">
@@ -47,57 +47,77 @@ export function FaqRows({
 }
 
 /**
- * The close (anatomy § book): the address, the hours and the booking again,
- * on the charcoal band, beside the one remaining photograph.
+ * The close (anatomy § book): where to go, when, and the booking again.
+ * On a clinic page it shows that clinic; elsewhere it lists every clinic and
+ * the form asks which one.
  */
-export async function VisitSection({ defaultTreatment, heading = "Visit the Kannur clinic" }: { defaultTreatment?: string; heading?: string }) {
-  const clinics = await getPublishedClinics();
-  const main = clinics[0];
+export async function VisitSection({
+  clinic,
+  defaultTreatment,
+  heading,
+}: {
+  clinic?: PublicClinic;
+  defaultTreatment?: string;
+  heading?: string;
+}) {
+  const clinics = clinic ? [clinic] : await getPublishedClinics();
+  const title = heading ?? (clinic ? `Visit ${clinic.name}` : "Book at a Revive clinic");
+  const photo = clinic?.imageUrl ?? "/images/facial-treatment-room.jpg";
+  const photoAlt = clinic?.imageUrl ? (clinic.imageAlt ?? clinic.name) : "A Gloveda doctor cleansing a client's face during a medi-facial";
   return (
     <section id="book" aria-labelledby="book-title" className="on-ink section">
       <div className="container grid gap-12 lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
         <div className="grid content-start gap-8 lg:col-span-5">
           <h2 id="book-title" className="text-on-ink">
-            {heading}
+            {title}
           </h2>
-          <dl className="grid gap-6">
-            {main && (
-              <div className="grid gap-1 border-t border-ink-rule pt-4">
-                <dt className="text-sm text-on-ink-muted">Address</dt>
-                <dd className="text-lead">
-                  {main.addressLine1}, {main.addressLine2}, {main.city} {main.postalCode}
-                </dd>
-              </div>
-            )}
-            <div className="grid gap-1 border-t border-ink-rule pt-4">
-              <dt className="text-sm text-on-ink-muted">Call or WhatsApp</dt>
-              <dd>
-                <a href={`tel:${site.phoneE164}`} className="font-display text-section text-on-ink hover:text-teal">
-                  {site.phone}
-                </a>
-              </dd>
-            </div>
-            <div className="grid gap-1 border-t border-ink-rule pt-4">
-              <dt className="text-sm text-on-ink-muted">Opening hours</dt>
-              <dd>
-                {main?.openingHours.length ? (
-                  <ul className="grid gap-1">
-                    {main.openingHours.map((h) => (
-                      <li key={h.days.join()} className="num">
-                        {h.days.join(", ")}: {h.opens} to {h.closes}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <span className="fill" data-fill="hours">
-                    Hours to be confirmed, please call
-                  </span>
-                )}
-              </dd>
-            </div>
-          </dl>
-          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-card lg:block">
-            <Image src="/images/herbal-potli-massage.jpg" alt="A warm herbal potli massage, one of the clinic's Ayurvedic therapies" fill sizes="40vw" className="object-cover" />
+          {clinics.length === 0 && <p className="text-on-ink-muted">Our first clinics are opening soon. Call {site.phone} to book.</p>}
+          {clinics.map((c) => {
+            const hours = formatHours(c.openingHours);
+            return (
+              <dl key={c.id} className="grid gap-6">
+                <div className="grid gap-1 border-t border-ink-rule pt-4">
+                  <dt className="text-sm text-on-ink-muted">{clinics.length > 1 ? c.name : "Address"}</dt>
+                  <dd className="text-lead">
+                    {formatAddress(c)}
+                    {c.mapUrl && (
+                      <a href={c.mapUrl} target="_blank" rel="noopener" className="mt-2 block text-sm text-teal underline underline-offset-4 hover:text-on-ink">
+                        Get directions
+                      </a>
+                    )}
+                  </dd>
+                </div>
+                <div className="grid gap-1 border-t border-ink-rule pt-4">
+                  <dt className="text-sm text-on-ink-muted">Call or WhatsApp</dt>
+                  <dd>
+                    <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="font-display text-section text-on-ink hover:text-teal">
+                      {c.phone}
+                    </a>
+                  </dd>
+                </div>
+                <div className="grid gap-1 border-t border-ink-rule pt-4">
+                  <dt className="text-sm text-on-ink-muted">Opening hours</dt>
+                  <dd>
+                    {hours.length ? (
+                      <ul className="grid gap-1">
+                        {hours.map((h) => (
+                          <li key={h.days} className="num">
+                            {h.days}: {h.time}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <span className="fill" data-fill="hours">
+                        Hours to be confirmed, please call
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            );
+          })}
+          <div className="photo-frame relative hidden aspect-[4/3] overflow-hidden rounded-card lg:block">
+            <Image src={photo} alt={photoAlt} fill sizes="40vw" className="object-cover" />
           </div>
         </div>
         <div className="on-paper rounded-card bg-paper p-6 text-ink sm:p-10 lg:col-span-7">

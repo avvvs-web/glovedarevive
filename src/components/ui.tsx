@@ -255,5 +255,25 @@ export function Select({
   );
 }
 
+/**
+ * A headline's words as separate spans, rendered on the server so the hero
+ * entrance can move them without changing the markup React hydrates.
+ */
+export function Words({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((w, i) => (
+        <span key={i}>
+          <span data-word suppressHydrationWarning className="inline-block">
+            {w}
+          </span>
+          {i < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </>
+  );
+}
+
 /* Kept for the admin screens. */
 export const SectionHeading = SectionHead;

@@ -34,7 +34,7 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[15rem_1fr]">
       <aside className="on-ink flex flex-col gap-8 p-6 lg:sticky lg:top-0 lg:h-dvh">
         <Link href="/admin" className="flex items-center gap-3">
-          <Image src="/brand/wordmark-white.png" alt="Gloveda Revive" width={241} height={88} className="h-9 w-auto" />
+          <Image src="/brand/logo-stacked-white.png" alt="Gloveda Revive" width={262} height={168} className="h-11 w-auto" />
           <span className="text-sm text-teal">Admin</span>
         </Link>
         <nav aria-label="Admin">

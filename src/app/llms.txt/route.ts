@@ -1,5 +1,5 @@
 import { faqs } from "@/content/faq";
-import { site, specialityClinics } from "@/content/site";
+import { partner, site, specialityClinics } from "@/content/site";
 import { categories, treatments } from "@/content/treatments";
 import { formatAddress, getPublishedClinics } from "@/lib/clinics";
 
@@ -20,6 +20,13 @@ export async function GET() {
 - Sister brand: ${site.sisterBrand.name} (luxury resort treatment centres) ${site.sisterBrand.url}
 - Positioning: the same doctor-led Ayurvedic cosmetology as Gloveda Experience, at everyday prices
 - Bookings: phone or WhatsApp ${site.phone}, or ${u("/contact")}
+
+## Partnership (for clinic owners, salons, spas and wellness centres)
+${partner.lead}
+${partner.pathways.map((p) => `- ${p.title}: ${p.text}`).join("\n")}
+Partners receive:
+${partner.benefits.map((b) => `- ${b.title}: ${b.text}`).join("\n")}
+Enquire: ${u("/#partner")} or call ${site.phone}
 
 ## Clinics
 ${clinics
@@ -49,7 +56,7 @@ ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 - [Ayurveda centre](${u("/ayurveda-centre")})
 - [Our heritage](${u("/about")})
 - [FAQ](${u("/faq")})
-- [Partner with us](${u("/partner")})
+- [Partner with us](${u("/#partner")})
 - [Contact and booking](${u("/contact")})
 `;
 

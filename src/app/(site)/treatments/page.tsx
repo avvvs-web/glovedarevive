@@ -54,7 +54,7 @@ export default function TreatmentsPage() {
                     <Image src={cat.image.src} alt={cat.image.alt} fill priority={i === 0} sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
                   </figure>
                 </header>
-                <div className={`grid content-start gap-x-[var(--gap-columns)] gap-y-12 lg:col-span-8 ${list.length % 3 === 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                <div data-reveal className={`grid content-start gap-x-[var(--gap-columns)] gap-y-12 lg:col-span-8 ${list.length % 3 === 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
                   {list.map((t) => (
                     <TreatmentCard key={t.slug} t={t} />
                   ))}

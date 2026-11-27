@@ -1,4 +1,4 @@
-import { count, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq, ne } from "drizzle-orm";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getDb, schema } from "@/db";
@@ -10,23 +10,25 @@ export const metadata = { title: "Overview" };
 async function Overview() {
   await requireAdmin();
   const db = await getDb();
-  const [[published], [drafts], [newEnquiries], recent] = await Promise.all([
+  const [[published], [drafts], [newBookings], [newLeads], recent] = await Promise.all([
     db.select({ n: count() }).from(schema.clinics).where(eq(schema.clinics.status, "published")),
     db.select({ n: count() }).from(schema.clinics).where(eq(schema.clinics.status, "draft")),
-    db.select({ n: count() }).from(schema.enquiries).where(eq(schema.enquiries.status, "new")),
+    db.select({ n: count() }).from(schema.enquiries).where(and(eq(schema.enquiries.status, "new"), ne(schema.enquiries.kind, "partner"))),
+    db.select({ n: count() }).from(schema.enquiries).where(and(eq(schema.enquiries.status, "new"), eq(schema.enquiries.kind, "partner"))),
     db.select().from(schema.enquiries).orderBy(desc(schema.enquiries.createdAt)).limit(5),
   ]);
 
   const tiles = [
     { label: "Live clinics", value: published.n, href: "/admin/clinics" },
     { label: "Drafts", value: drafts.n, href: "/admin/clinics" },
-    { label: "New enquiries", value: newEnquiries.n, href: "/admin/enquiries" },
+    { label: "New clinic bookings", value: newBookings.n, href: "/admin/enquiries?kind=booking" },
+    { label: "New partnership leads", value: newLeads.n, href: "/admin/enquiries?kind=partner" },
   ];
 
   return (
     <div className="grid gap-10">
       <PageTitle title="Overview" action={{ href: "/admin/clinics/new", label: "Add clinic or spa" }} />
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((t) => (
           <Link key={t.label} href={t.href} className="grid gap-1 border border-line bg-paper p-6 hover:border-ink">
             <span className="font-display text-5xl tabular-nums text-ink">{t.value}</span>

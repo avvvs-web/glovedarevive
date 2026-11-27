@@ -13,7 +13,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/ayurveda-centre", 0.8],
     ["/about", 0.7],
     ["/faq", 0.7],
-    ["/partner", 0.6],
     ["/contact", 0.8],
     ["/privacy", 0.2],
   ];

@@ -44,3 +44,17 @@ export const kindLabel: Record<PublicClinic["kind"], string> = {
   wellness_centre: "Wellness centre",
   partner: "Partner centre",
 };
+
+/** "Monday, Tuesday: 9:30 am to 7:00 pm" rows for display and FAQ answers. */
+export function formatHours(rows: { days: string[]; opens: string; closes: string }[]) {
+  const fmt = (t: string) => {
+    const [h, m] = t.split(":").map(Number);
+    return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+  };
+  return rows.map((r) => ({ days: r.days.length === 7 ? "Every day" : r.days.join(", "), time: `${fmt(r.opens)} to ${fmt(r.closes)}` }));
+}
+
+/** Digits-only WhatsApp number for wa.me links, falling back to the brand line. */
+export function clinicWhatsapp(c: Pick<PublicClinic, "whatsapp" | "phone">, fallback: string) {
+  return c.whatsapp || c.phone.replace(/\D/g, "") || fallback;
+}

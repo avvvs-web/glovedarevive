@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { animateSwap } from "./motion";
 
 export type CounterOption = {
   concern: string;
@@ -15,6 +16,15 @@ export type CounterOption = {
  */
 export function ConcernCounter({ options, whatsapp }: { options: CounterOption[]; whatsapp: string }) {
   const [active, setActive] = useState(0);
+  const answerRef = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    animateSwap(answerRef.current);
+  }, [active]);
   const current = options[active];
   const message = encodeURIComponent(`Hi Gloveda Revive, I'd like to book the ${current.treatment.name} (for ${current.concern.toLowerCase()}).`);
 
@@ -45,7 +55,7 @@ export function ConcernCounter({ options, whatsapp }: { options: CounterOption[]
         </div>
       </fieldset>
 
-      <div aria-live="polite" className="grid gap-4 border-t border-rule pt-8">
+      <div ref={answerRef} aria-live="polite" className="grid gap-4 border-t border-rule pt-8">
         <p className="text-sm text-muted">Recommended for {current.concern.toLowerCase()}</p>
         <h2 className="text-section">{current.treatment.name.replace(/^Gloveda\s+/, "")}</h2>
         <p className="max-w-[48ch] text-muted">{current.treatment.summary}</p>

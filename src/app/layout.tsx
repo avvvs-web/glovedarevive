@@ -3,6 +3,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Marcellus, Montserrat } from "next/font/google";
 import { site } from "@/content/site";
+import { MOTION_BOOT } from "@/lib/motion-boot";
 import "./globals.css";
 
 /** Marcellus is the Gloveda Revive brand face (display only; one weight). */
@@ -23,7 +24,7 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Ayurvedic Skin & Hair Clinic in Kannur, Kerala`,
+    default: `${site.name} | Ayurvedic Clinic Partnerships and Clinics in Kerala`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -57,7 +58,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${marcellus.variable} ${montserrat.variable}`}>
+    <html lang="en-IN" className={`${marcellus.variable} ${montserrat.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Sets `js-motion` before first paint so animated content does not flash. */}
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
+      </head>
       <body className="min-h-dvh">
         {children}
         <Analytics />

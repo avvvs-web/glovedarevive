@@ -21,7 +21,7 @@ export default function AyurvedaCentrePage() {
         trail={[{ name: "Ayurveda centre", path: "/ayurveda-centre" }]}
       />
       <Section>
-        <ul className="grid border-t border-rule">
+        <ul className="grid border-t border-rule" data-reveal>
           {specialityClinics.map((s) => (
             <li key={s.slug} id={s.slug} className="grid gap-2 border-b border-rule py-8 md:grid-cols-12 md:gap-[var(--gap-columns)]">
               <h2 className="text-section md:col-span-5">{s.name}</h2>
@@ -33,7 +33,7 @@ export default function AyurvedaCentrePage() {
       <Section tone="paper-2">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
           <figure className="photo-frame relative m-0 aspect-[2/3] max-h-[40rem] overflow-hidden rounded-card bg-paper-3 lg:col-span-5">
-            <Image src="/images/shirodhara-therapy.jpg" alt="Shirodhara therapy with warm oil poured from a brass vessel" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            <Image src="/images/ayurvedic-formulations.jpg" alt="Gloveda Ayurvedic oils and formulations in clay vessels on a brass plate" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </figure>
           <div className="grid gap-8 lg:col-span-6 lg:col-start-7">
             <SectionHead title="Medicines from our own unit" lead="Quality Ayurvedic medicines from our 100+ year-old trusted manufacturing unit, for purity, authenticity and consistency." />

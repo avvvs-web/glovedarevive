@@ -30,7 +30,7 @@ export default function AboutPage() {
             <CheckList items={story.points} />
           </div>
           <figure className="photo-frame relative m-0 aspect-[3/2] overflow-hidden rounded-card bg-paper-3 lg:col-span-6">
-            <Image src="/images/ayurvedic-formulations.jpg" alt="Gloveda Ayurvedic oils and formulations in clay and brass vessels" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/lotus-ritual.jpg" alt="Lotus flowers and Ayurvedic preparations on a brass plate" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </figure>
         </div>
       </Section>
@@ -44,7 +44,7 @@ export default function AboutPage() {
           </div>
           <div className="grid gap-10 lg:col-span-8">
             <blockquote className="font-display text-display-s leading-tight text-ink">{heritage.quote}</blockquote>
-            <ol className="grid border-t border-rule">
+            <ol className="grid border-t border-rule" data-reveal>
               {heritage.timeline.map((step) => (
                 <li key={step.when} className="grid gap-1 border-b border-rule py-6 md:grid-cols-8 md:gap-[var(--gap-columns)]">
                   <h3 className="text-title md:col-span-3">{step.when}</h3>
@@ -60,7 +60,7 @@ export default function AboutPage() {
       <Section aria-labelledby="features-title">
         <div className="grid gap-12">
           <SectionHead id="features-title" title="How a Revive visit works" lead={story.features.map((f) => f.title).join(", ") + "."} />
-          <div className="grid gap-x-[var(--gap-columns)] gap-y-12 border-t border-ink pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-x-[var(--gap-columns)] gap-y-12 border-t border-ink pt-10 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
             {story.features.map((f) => (
               <div key={f.title} className="grid content-start gap-3">
                 <h3 className="text-title">{f.subtitle}</h3>
@@ -75,7 +75,7 @@ export default function AboutPage() {
       <Section tone="paper-2" aria-labelledby="reasons-title">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
           <SectionHead id="reasons-title" title="Why people choose Revive" className="lg:col-span-4 lg:self-start" />
-          <ul className="grid border-t border-rule lg:col-span-8">
+          <ul className="grid border-t border-rule lg:col-span-8" data-reveal>
             {reasons.map((r) => (
               <li key={r.title} className="grid gap-1 border-b border-rule py-6 md:grid-cols-8 md:gap-[var(--gap-columns)]">
                 <h3 className="text-title md:col-span-3">{r.title}</h3>
@@ -97,7 +97,7 @@ export default function AboutPage() {
             </h2>
             <p className="lead text-on-ink-muted">{promise.text}</p>
           </div>
-          <div className="grid gap-x-[var(--gap-columns)] gap-y-10 border-t border-ink-rule pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-x-[var(--gap-columns)] gap-y-10 border-t border-ink-rule pt-10 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
             {pillars.map((p) => (
               <div key={p.title} className="grid content-start gap-3">
                 <h3 className="text-title text-teal">{p.title}</h3>

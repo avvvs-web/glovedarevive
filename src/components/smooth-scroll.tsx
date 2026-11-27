@@ -1,20 +1,48 @@
 "use client";
 
 import Lenis from "lenis";
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 /**
- * Lenis inertial scrolling for the public site. Skipped entirely for users
- * who ask for reduced motion, and for touch devices (native scroll is better there).
+ * Lenis inertial scrolling for the public site. Skipped for visitors who ask
+ * for reduced motion and on touch devices, where native scrolling is better.
+ *
+ * On a route change Lenis jumps to the top (or glides to the #section in the
+ * URL, e.g. "Partner with us" -> /#partner from another page), so its eased
+ * position never fights Next.js navigation.
  */
 export function SmoothScroll() {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     if (reduce || coarse) return;
 
-    const lenis = new Lenis({ duration: 1.1, anchors: { offset: -88 }, autoRaf: true });
-    return () => lenis.destroy();
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => 1 - Math.pow(1 - t, 4),
+      anchors: { offset: -24, duration: 1.3 },
+      autoRaf: true,
+    });
+    lenisRef.current = lenis;
+    return () => {
+      lenis.destroy();
+      lenisRef.current = null;
+    };
   }, []);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    lenis.resize();
+    const hash = window.location.hash;
+    const target = hash ? document.querySelector<HTMLElement>(hash) : null;
+    if (target) lenis.scrollTo(target, { offset: -24, duration: 1.3 });
+    else lenis.scrollTo(0, { immediate: true });
+  }, [pathname]);
+
   return null;
 }

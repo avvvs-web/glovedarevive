@@ -164,5 +164,10 @@ export const partner = {
     { title: "A trusted heritage brand", text: "105+ years of AVVS reputation working for your location from day one." },
     { title: "Retail products for home care", text: "Take-home Ayurvedic skincare that keeps clients coming back." },
   ],
-  pathways: ["Standalone Revive clinics", "Salons & spas", "Ayurveda & wellness centres", "Hospitals & polyclinics"],
+  pathways: [
+    { title: "A Revive clinic", text: "Run a full Gloveda Revive clinic in your town, under our name and protocols." },
+    { title: "Salons and spas", text: "Add a Revive treatment room and the Ayur-Medi facial menu to your salon or spa." },
+    { title: "Ayurveda and wellness centres", text: "Bring doctor-led Ayurvedic cosmetology into your existing practice." },
+    { title: "Hospitals and polyclinics", text: "Offer Ayurvedic skin and hair care as a department of its own." },
+  ],
 } as const;

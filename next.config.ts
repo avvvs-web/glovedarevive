@@ -58,6 +58,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    // The partnership page became the home page (B2B first; clinics are a sub-section).
+    return [{ source: "/partner", destination: "/#partner", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -21,19 +21,19 @@ export type Treatment = {
 
 export const categories: Record<TreatmentCategory, { label: string; title: string; intro: string; image: { src: string; alt: string } }> = {
   face: {
-    image: { src: "/images/doctor-led-facial.jpg", alt: "A Gloveda Revive doctor giving a client an Ayur-Medi facial" },
+    image: { src: "/images/saffron-mask-application.jpg", alt: "A saffron Ayurvedic mask brushed onto a client's face" },
     label: "Face",
     title: "Signature Ayur-Medi facials",
     intro: "Doctor-led facials that pair Ayurvedic formulations with modern skin technology.",
   },
   hair: {
-    image: { src: "/images/meso-jet-scalp-therapy.jpg", alt: "A doctor applying a meso-jet treatment in the clinic" },
+    image: { src: "/images/scalp-serum-treatment.jpg", alt: "A doctor applying an Ayurvedic serum to a client's scalp" },
     label: "Hair & scalp",
     title: "Hair care therapies",
     intro: "Scalp-first Ayurvedic treatments for hair fall, dandruff and thinning.",
   },
   "eyes-feet": {
-    image: { src: "/images/herbal-potli-massage.jpg", alt: "A warm herbal potli massage" },
+    image: { src: "/images/rose-petal-foot-ritual.jpg", alt: "Feet resting in a rose-petal foot ritual" },
     label: "Eyes & feet",
     title: "Revive rituals",
     intro: "Short, restorative treatments for tired eyes and feet.",
@@ -41,13 +41,14 @@ export const categories: Record<TreatmentCategory, { label: string; title: strin
 };
 
 const img = {
-  doctorFacial: { src: "/images/doctor-led-facial.jpg", alt: "Gloveda Revive doctor performing an Ayurvedic facial on a client" },
-  treatmentRoom: { src: "/images/facial-treatment-room.jpg", alt: "Client receiving a medi-facial in a Gloveda Revive treatment room" },
-  scalp: { src: "/images/meso-jet-scalp-therapy.jpg", alt: "Doctor applying a meso-jet treatment during an Ayurvedic skin therapy" },
-  faceMassage: { src: "/images/relaxing-face-massage.jpg", alt: "Therapist giving a gentle Ayurvedic face and eye massage" },
-  potli: { src: "/images/herbal-potli-massage.jpg", alt: "Herbal potli massage with a warm Ayurvedic poultice" },
-  shirodhara: { src: "/images/shirodhara-therapy.jpg", alt: "Shirodhara therapy with warm oil poured from a brass vessel" },
+  doctorFacial: { src: "/images/doctor-led-facial.jpg", alt: "A Gloveda doctor treating a client's skin with a medi-facial wand" },
+  treatmentRoom: { src: "/images/facial-treatment-room.jpg", alt: "A Gloveda doctor cleansing a client's face during a medi-facial" },
+  saffron: { src: "/images/saffron-mask-application.jpg", alt: "A saffron Ayurvedic mask brushed onto a client's face" },
+  led: { src: "/images/led-light-therapy.jpg", alt: "A client resting under an LED light therapy mask" },
   ritual: { src: "/images/lotus-ritual.jpg", alt: "Lotus flowers and Ayurvedic preparations on a brass plate" },
+  scalpSerum: { src: "/images/scalp-serum-treatment.jpg", alt: "A doctor applying an Ayurvedic serum to a client's scalp" },
+  scalpCloseup: { src: "/images/scalp-dropper-closeup.jpg", alt: "Close-up of an Ayurvedic scalp serum applied with a dropper" },
+  foot: { src: "/images/rose-petal-foot-ritual.jpg", alt: "Feet resting in a rose-petal foot ritual" },
 };
 
 export const treatments: Treatment[] = [
@@ -60,7 +61,7 @@ export const treatments: Treatment[] = [
       "The Saffron Glow Facial uses needle-free mesotherapy (mesoelectroporation) to carry a saffron-based Ayurvedic gel deeper into the skin. It is designed to even out skin tone and hydrate, leaving a healthy, lasting glow without injections.",
     concerns: ["Dull skin", "Uneven skin tone", "Dehydration"],
     involves: ["Skin assessment", "Saffron gel infusion", "Needle-free mesoelectroporation"],
-    image: img.doctorFacial,
+    image: img.saffron,
   },
   {
     slug: "kamsya-wand-detox-glow-facial",
@@ -82,7 +83,7 @@ export const treatments: Treatment[] = [
       "A quick, deep-cleaning facial that clears built-up dirt and oil and brightens the skin. It is a good first visit and an easy monthly routine.",
     concerns: ["Clogged pores", "Dullness", "Routine maintenance"],
     involves: ["Deep cleanse", "Exfoliation", "Brightening Ayurvedic pack"],
-    image: img.faceMassage,
+    image: img.treatmentRoom,
   },
   {
     slug: "advanced-de-tan-resurfacing-facial",
@@ -115,7 +116,7 @@ export const treatments: Treatment[] = [
       "An intensive hydration facial for dry or tired skin. It cleanses, then infuses Ayurvedic hydrating formulations so skin feels soft, plump and refreshed.",
     concerns: ["Dry skin", "Tired skin", "Fine dryness lines"],
     involves: ["Deep cleanse", "Hydrating Ayurvedic infusion", "Moisture seal"],
-    image: img.faceMassage,
+    image: img.saffron,
   },
   {
     slug: "glowlift-contour-facial",
@@ -126,7 +127,7 @@ export const treatments: Treatment[] = [
       "The Glowlift Contour Facial works on the face and neck and includes Marma point massage, an Ayurvedic technique that targets key energy points. It relaxes facial muscles and gives a lifted, contoured look.",
     concerns: ["Loss of firmness", "Puffiness", "Tension"],
     involves: ["Face and neck treatment", "Marma point massage", "Contouring pack"],
-    image: img.treatmentRoom,
+    image: img.doctorFacial,
   },
   {
     slug: "collagen-restore-microneedling-facial",
@@ -137,7 +138,7 @@ export const treatments: Treatment[] = [
       "This anti-ageing facial uses microneedling to support the skin's own collagen, combined with Ayurvedic actives. It is recommended as a course for smoother, firmer-looking skin. Your doctor will check suitability first.",
     concerns: ["Fine lines", "Ageing skin", "Texture and scars"],
     involves: ["Doctor consultation", "Microneedling", "Ayurvedic recovery care"],
-    image: img.doctorFacial,
+    image: img.led,
   },
   {
     slug: "hairfall-treatment",
@@ -148,7 +149,7 @@ export const treatments: Treatment[] = [
       "Healthy hair starts with a clean scalp. This treatment clears buildup and refreshes the scalp with Ayurvedic formulations to support stronger roots and reduce hair fall.",
     concerns: ["Hair fall", "Scalp buildup", "Weak roots"],
     involves: ["Scalp cleanse", "Ayurvedic scalp therapy", "Home-care advice"],
-    image: img.shirodhara,
+    image: img.scalpCloseup,
   },
   {
     slug: "anti-dandruff-scalp-revival",
@@ -159,7 +160,7 @@ export const treatments: Treatment[] = [
       "An advanced scalp treatment for dandruff and flaking. It exfoliates the scalp, then uses meso-jet and meso combing to deliver Ayurvedic actives where they are needed.",
     concerns: ["Dandruff", "Itchy scalp", "Flaking"],
     involves: ["Scalp exfoliation", "Meso-jet infusion", "Meso combing"],
-    image: img.scalp,
+    image: img.scalpSerum,
   },
   {
     slug: "keshavive-hair-root-revival",
@@ -170,7 +171,7 @@ export const treatments: Treatment[] = [
       "KeshaVive is our most focused hair treatment, designed for thinning hair and early-stage baldness. It works at the root with Ayurvedic formulations and is best followed as a course after a doctor's assessment.",
     concerns: ["Hair thinning", "Early-stage baldness", "Receding hairline"],
     involves: ["Doctor assessment", "Root-level scalp therapy", "Course plan"],
-    image: img.scalp,
+    image: img.scalpCloseup,
   },
   {
     slug: "eye-revive",
@@ -181,7 +182,7 @@ export const treatments: Treatment[] = [
       "A gentle treatment for the delicate skin around the eyes. It eases puffiness and tiredness for a brighter, more rested look, and pairs well with any facial.",
     concerns: ["Tired eyes", "Puffiness", "Dark circles"],
     involves: ["Gentle cleanse", "Ayurvedic eye care", "Cooling finish"],
-    image: img.faceMassage,
+    image: img.led,
   },
   {
     slug: "foot-revive",
@@ -192,7 +193,7 @@ export const treatments: Treatment[] = [
       "Ayurvedic foot care that soothes, softens and relaxes tired feet. A simple way to unwind after a long week on your feet.",
     concerns: ["Tired feet", "Dry heels", "Stress"],
     involves: ["Foot soak and cleanse", "Ayurvedic massage", "Softening care"],
-    image: img.potli,
+    image: img.foot,
   },
 ];
 
