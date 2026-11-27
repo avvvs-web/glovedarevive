@@ -1,0 +1,28 @@
+render tier: 20 screenshots in C:\Users\arjun\Downloads\Gloveda Revive\.hallmark\shots (1280x800, 1440x900, 1920x1080 folds; 1440 and 375 full pages)
+http://localhost:3000/about
+  WAIVED 44c :1 [1440px] hero ends at 597px of a 900px screen
+  NOTE 58 :1 [1440px] 172 words on one screen (from y=2800) | fix: One idea per screen: cut to about 80 words, make the section an object
+http://localhost:3000/clinics/kannur
+  WAIVED 44c :1 [1440px] hero ends at 520px of a 900px screen
+  WAIVED 49b :1 [320px] link "See the face treatments with pho" wraps to 2 lines (a.justify-self-start.font-semibold)
+  NOTE 58 :1 [1440px] 147 words on one screen (from y=1600)
+http://localhost:3000/treatments
+  WAIVED 44c :1 [1440px] hero ends at 634px of a 900px screen
+  WAIVED 49b :1 [320px] link "Saffron Glow Facial with Needle-" wraps to 2 lines (a.after:absolute.after:inset-0)
+  WAIVED 49b :1 [320px] link "Kamsya Wand Detox & Glow Facial" wraps to 2 lines (a.after:absolute.after:inset-0)
+  WAIVED 49b :1 [320px] link "Advanced De-tan Resurfacing Faci" wraps to 2 lines (a.after:absolute.after:inset-0)
+  WAIVED 49b :1 [320px] link "Acne Clear Facial with Ayur-Medi" wraps to 2 lines (a.after:absolute.after:inset-0)
+  WAIVED 49b :1 [320px] link "Collagen Restore Facial with Mic" wraps to 2 lines (a.after:absolute.after:inset-0)
+  WAIVED 49b :1 [320px] link "KeshaVive Hair Root Revival Trea" wraps to 2 lines (a.after:absolute.after:inset-0)
+  WAIVED 49b :1 [768px] link "Anti-Dandruff Scalp Revival" wraps to 2 lines (a.after:absolute.after:inset-0)
+  WAIVED 49b :1 [1024px] link "Hairfall Treatment" wraps to 2 lines (a.after:absolute.after:inset-0)
+  WAIVED 49b :1 [1024px] link "KeshaVive Hair Root Revival Trea" wraps to 3 lines (a.after:absolute.after:inset-0)
+  NOTE 58 :1 [1440px] 146 words on one screen (from y=900)
+http://localhost:3000/
+  WAIVED 49b :1 [320px] link "See the face treatments with pho" wraps to 2 lines (a.justify-self-start.font-semibold)
+  NOTE 58 :1 [1440px] 220 words on one screen (from y=4600)
+  NOTE 58 :1 [1440px] hero carries 5 text blocks before its actions | fix: Headline, one sentence, actions; delete the rest
+src\app\(site)\clinics\[slug]\page.tsx
+  DISMISSED 54 :148 section labelled by <faqrows> with no heading element
+sloplint: 0 FAIL, 0 WARN, 14 WAIVED, 1 DISMISSED, 5 NOTE across 42 file(s) and 4 URL(s).
+kept: links 39/39, fields 33/33, handlers 5/5; before 19 FAIL, 4 REFLEX, now 0 FAIL, 0 REFLEX

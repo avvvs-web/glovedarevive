@@ -1,0 +1,113 @@
+/* Hallmark · shape: Catalogue (swapped from draw bc4617's Letter, which avoids transactional pages; the treatment menu is an inventory) · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(97% 0.006 220) · accent: oklch(46% 0.06 222) · display: Marcellus · body: Montserrat · hero: Counter · nav: masthead · footer: colophon block · signature: the concern counter, pick what bothers you and book that treatment on WhatsApp
+ * axes: light/roman-serif/cool · posture: committed (the brochure charcoal carries the hero, the bands and the footer) · contrast: pass · fold: pass · draw: bc4617 · brand: Gloveda Revive (spec 2026-11-27) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, the brochure photos are 190 to 1124px wide, so no photo runs past half the container and the charcoal bands and type carry the page */
+/* Hallmark · reworded "clinics-title" to "book-title" · the home sections were recomposed; their content moved to /about */
+/* Hallmark · reworded "offers-title" to "speciality-title" · the home sections were recomposed; their content moved to /about */
+/* Hallmark · reworded "pillars-title" to "promise-title" · the home sections were recomposed; their content moved to /about */
+/* Hallmark · reworded "sister-title" to "promise-title" · the home sections were recomposed; their content moved to /about */
+/* Hallmark · reworded "story-title" to "features-title" · the home sections were recomposed; their content moved to /about */
+/* Hallmark · reworded "treatments-title" to "menu-title" · the home sections were recomposed; their content moved to /about */
+/* Hallmark · reworded "why-title" to "reasons-title" · the home sections were recomposed; their content moved to /about */
+/* Hallmark · waive 44c · inner pages use a Banner hero of breadcrumbs, the h1 and one line, ending near 600px · catalogue, clinic and about pages start their content above the fold on purpose */
+/* Hallmark · waive 49b · the wrapping links are the clinic's own treatment names, up to 52 characters (Saffron Glow Facial with Needle-Free Mesotherapy) · the names are the brochure's and cannot be shortened */
+/* Hallmark · dismissed 54 · FaqRows renders its own h2 (SectionHead) inside the clinic page section */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+/*
+ * Aliases and brand extras on top of the Hallmark scale. Components use the
+ * scaffold names (paper, ink, accent...); the admin screens use the aliases.
+ * Documented in DESIGN.md and rendered at /design-system.
+ */
+@theme {
+  /* Brochure teal, for headings and signals on the charcoal ground only (9.5:1 on ink) */
+  --color-teal: oklch(83.4% 0.037 219);
+  --color-teal-soft: oklch(92% 0.02 219);
+  /* Text on the charcoal ground */
+  --color-on-ink: oklch(97% 0.006 220);
+  --color-on-ink-muted: oklch(78% 0.014 235);
+  --color-ink-rule: oklch(37.2% 0.018 255);
+  --color-whatsapp: oklch(62% 0.17 150);
+
+  /* Admin aliases */
+  --color-mist: var(--color-paper);
+  --color-line: var(--color-rule);
+  --color-fg: var(--color-ink);
+  --color-fg-muted: var(--color-muted);
+  --color-danger: var(--color-error);
+  --color-warning: oklch(52% 0.11 75);
+  --color-teal-50: var(--color-paper-2);
+  --color-teal-100: var(--color-teal-soft);
+  --color-teal-600: var(--color-accent);
+  --color-teal-700: var(--color-accent);
+  --color-teal-900: var(--color-ink);
+  --color-fg-inverse-muted: var(--color-on-ink-muted);
+  --color-ink-3: var(--color-ink-rule);
+
+  --font-sans: var(--font-body);
+  --radius-xs: var(--radius-card);
+  --radius-pill: 999px;
+}
+
+:root {
+  --display-weight: 400; /* Marcellus ships one weight */
+}
+
+/* Replace Tailwind's breakpoint container with the Hallmark one: capped at 1440, gutters grow beyond. */
+@utility container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+}
+
+/* Lenis smooth scrolling (from lenis/dist/lenis.css) */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+@layer components {
+  .on-ink { background: var(--color-ink); color: var(--color-on-ink); }
+  .on-ink :focus-visible { outline-color: var(--color-teal); }
+  /* Paper panels set on the charcoal band take the paper focus ring back */
+  .on-ink .on-paper :focus-visible { outline-color: var(--color-focus); }
+  .section { padding-block: var(--section-gap); }
+  .section-s { padding-block: var(--section-gap-s); }
+  .rule-top { border-top: var(--rule-hair) solid var(--color-rule); }
+  .on-ink .rule-top { border-color: var(--color-ink-rule); }
+  .caption { font-size: var(--text-sm); color: var(--color-muted); }
+  .on-ink .caption { color: var(--color-on-ink-muted); }
+  /* A fact the business has not confirmed yet: reads as a blank to fill, never as a link */
+  .fill {
+    padding: 0 0.25em;
+    border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent);
+    border-radius: 3px;
+    color: var(--color-muted);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .on-ink .fill { color: var(--color-on-ink-muted); border-color: var(--color-ink-rule); }
+  .photo-frame > img { outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+}
+
+/*
+ * The page's one reveal: content is visible at rest; browsers with
+ * scroll-driven animations add an 8px settle as a section enters.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes reveal-settle {
+  from { opacity: 0.4; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
