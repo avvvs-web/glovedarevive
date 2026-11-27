@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { nav } from "@/content/nav";
-import { site } from "@/content/site";
+import { medicalDisclaimer, site } from "@/content/site";
 import { getPublishedClinics } from "@/lib/clinics";
 import { HeritageSeal, Logo } from "./brand";
 
@@ -10,69 +9,107 @@ async function Year() {
   return <>{new Date().getFullYear()}</>;
 }
 
-/** Colophon block: the wordmark, then who we are and where to find us as one paragraph, then the links. */
+const groups = [
+  {
+    title: "For clients",
+    links: [
+      { href: "/clinics", label: "Book a treatment" },
+      { href: "/treatments", label: "Treatments" },
+      { href: "/ayurveda-centre", label: "Ayurveda centre" },
+      { href: "/faq", label: "FAQ" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+  {
+    title: "For partners",
+    links: [
+      { href: "/#partner", label: "Partner with us" },
+      { href: "/", label: "Partnership" },
+      { href: "/about", label: "Our heritage" },
+      { href: site.sisterBrand.url, label: site.sisterBrand.name },
+    ],
+  },
+];
+
+const linkClass = "inline-flex min-h-11 items-center text-on-ink-muted transition-colors duration-[var(--dur-short)] hover:text-on-ink";
+
+/**
+ * Index footer (a real sitemap: two audiences and the clinic list): brand on
+ * the left, then "For clients", "For partners" and "Clinics" columns, and a
+ * bottom bar with the medical disclaimer and legal links.
+ */
 export async function SiteFooter() {
   const clinics = await getPublishedClinics();
   return (
-    <footer className="on-ink pb-32 lg:pb-24">
-      <div className="container grid gap-10 border-t border-ink-rule pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="grid content-start gap-6">
+    <footer className="on-ink">
+      <div className="container grid gap-12 border-t border-on-ink/10 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
+        {/* Brand */}
+        <div className="grid content-start gap-6 sm:col-span-2 lg:col-span-4">
           <Logo size="lg" />
+          <p className="max-w-[36ch] text-sm text-on-ink-muted">
+            An Ayur-Medi cosmetic clinic franchise from the house of {site.legalParent}, practising Ayurveda in Kozhikode since {site.founded}.
+          </p>
           <div className="flex items-center gap-4">
             <HeritageSeal className="w-12" />
-            <Image src="/images/iso-certified.png" alt="ISO certified" width={168} height={78} className="h-9 w-auto rounded-card bg-paper p-1" />
+            <Image src="/images/iso-certified.png" alt="ISO certified" width={168} height={78} className="h-9 w-auto rounded-field bg-paper p-1" />
           </div>
         </div>
-        <div className="grid content-start gap-8">
-          <p className="max-w-[62ch] text-lead leading-relaxed text-on-ink-muted">
-            {site.name} is an {site.category.toLowerCase()} from the house of {site.legalParent}, {site.headOffice.street},{" "}
-            {site.headOffice.locality} {site.headOffice.postalCode}, practising Ayurveda since {site.founded}.{" "}
-            {clinics.map((c, i) => (
-              <span key={c.id}>
-                {i === 0 ? "Visit us at " : "; and at "}
-                <Link href={`/clinics/${c.slug}`} className="text-on-ink underline decoration-ink-rule underline-offset-4 hover:decoration-teal">
-                  {c.addressLine1}, {c.addressLine2 ? `${c.addressLine2}, ` : ""}
-                  {c.city} {c.postalCode}
+
+        {/* Links for each audience */}
+        <nav aria-label="Footer" className="grid gap-10 sm:col-span-2 sm:grid-cols-2 lg:col-span-4">
+          {groups.map((group) => (
+            <div key={group.title} className="grid content-start gap-2">
+              <h2 className="font-body text-sm font-semibold text-on-ink">{group.title}</h2>
+              <ul className="grid text-sm">
+                {group.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={linkClass}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        {/* Clinics */}
+        <div className="grid content-start gap-2 sm:col-span-2 lg:col-span-4">
+          <h2 className="font-body text-sm font-semibold text-on-ink">Clinics</h2>
+          <ul className="grid gap-5 text-sm">
+            {clinics.map((c) => (
+              <li key={c.id} className="grid gap-1">
+                <Link href={`/clinics/${c.slug}`} className={`${linkClass} font-medium !text-on-ink hover:!text-teal`}>
+                  {c.name}
                 </Link>
-                {" "}(
-                <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="whitespace-nowrap text-on-ink underline decoration-ink-rule underline-offset-4 hover:decoration-teal">
+                <address className="not-italic text-on-ink-muted">
+                  {c.addressLine1}, {c.city} {c.postalCode}
+                </address>
+                <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center text-on-ink-muted transition-colors hover:text-on-ink">
                   {c.phone}
                 </a>
-                )
-              </span>
+              </li>
             ))}
-            {clinics.length > 0 && "."}
-          </p>
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="text-on-ink hover:text-teal">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/contact" className="text-on-ink hover:text-teal">
-                  Book a visit
-                </Link>
-              </li>
-              <li>
-                <a href={site.sisterBrand.url} className="text-on-ink hover:text-teal" rel="noopener">
-                  {site.sisterBrand.name}, our resort brand
-                </a>
-              </li>
-            </ul>
-          </nav>
-          <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-on-ink-muted">
+          </ul>
+        </div>
+      </div>
+
+      {/* Bottom bar */}
+      <div className="border-t border-on-ink/10">
+        <div className="container grid gap-4 py-6 text-xs text-on-ink-muted lg:grid-cols-12 lg:items-center lg:gap-[var(--gap-columns)]">
+          <p className="max-w-[72ch] lg:col-span-8">{medicalDisclaimer}</p>
+          <p className="flex flex-wrap items-center gap-x-6 lg:col-span-4 lg:justify-end">
             <span>
               © <Year /> {site.name}
             </span>
-            <Link href="/privacy" className="hover:text-on-ink">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-on-ink">
               Privacy
             </Link>
-            <Link href="/llms.txt" prefetch={false} className="hover:text-on-ink">
-              Guide for AI assistants
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-on-ink">
+              Terms
+            </Link>
+            <Link href="/cookies" className="inline-flex min-h-11 items-center hover:text-on-ink">
+              Cookies
             </Link>
           </p>
         </div>

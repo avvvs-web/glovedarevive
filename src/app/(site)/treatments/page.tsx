@@ -2,6 +2,8 @@ import Image from "next/image";
 import { TreatmentCard } from "@/components/cards";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
+import { CheckList } from "@/components/ui";
+import { facialBenefits } from "@/content/site";
 import { VisitSection } from "@/components/sections";
 import { categories, treatments, type TreatmentCategory } from "@/content/treatments";
 import { itemListLd, pageMetadata } from "@/lib/seo";
@@ -29,10 +31,10 @@ export default function TreatmentsPage() {
               <li key={key}>
                 <a
                   href={`#${key}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-ink-rule px-5 text-sm text-on-ink transition-colors duration-[var(--dur-short)] hover:border-teal"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-rule bg-paper px-5 text-sm text-ink transition-colors duration-[var(--dur-short)] hover:border-ink"
                 >
                   {categories[key].label}
-                  <span className="num text-on-ink-muted">{treatments.filter((t) => t.category === key).length}</span>
+                  <span className="num text-muted">{treatments.filter((t) => t.category === key).length}</span>
                 </a>
               </li>
             ))}
@@ -47,14 +49,20 @@ export default function TreatmentsPage() {
           <section key={key} id={key} aria-labelledby={`${key}-title`} className={i % 2 ? "section bg-paper-2" : "section"}>
             <div className="container grid gap-12">
               <div className="grid gap-12 lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
-                <header className="grid content-start gap-6 lg:col-span-4">
+                <header className={`grid content-start gap-6 lg:sticky lg:top-24 lg:self-start ${list.length <= 2 ? "lg:col-span-6" : "lg:col-span-4"}`}>
                   <h2 id={`${key}-title`}>{cat.title}</h2>
                   <p className="lead text-muted">{cat.intro}</p>
-                  <figure className="photo-frame relative m-0 aspect-[4/5] overflow-hidden rounded-card bg-paper-3">
+                  {key === "face" && (
+                    <div className="grid gap-3">
+                      <h3 className="text-title">Why Ayur-Medi facials</h3>
+                      <CheckList items={facialBenefits} />
+                    </div>
+                  )}
+                  <figure className={`photo-frame relative m-0 overflow-hidden rounded-tile bg-paper-3 ${list.length <= 2 ? "aspect-[3/2]" : "aspect-[4/5]"}`}>
                     <Image src={cat.image.src} alt={cat.image.alt} fill priority={i === 0} sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
                   </figure>
                 </header>
-                <div data-reveal className={`grid content-start gap-x-[var(--gap-columns)] gap-y-12 lg:col-span-8 ${list.length % 3 === 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                <div data-reveal className={`grid content-start gap-4 ${list.length <= 2 ? "lg:col-span-6" : "lg:col-span-8"} ${list.length % 3 === 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
                   {list.map((t) => (
                     <TreatmentCard key={t.slug} t={t} />
                   ))}

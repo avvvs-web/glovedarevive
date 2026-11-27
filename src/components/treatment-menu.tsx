@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { animateSwap } from "./motion";
+import { MoreChevron, moreLinkClass } from "./ui";
 
 type MenuItem = { slug: string; name: string; summary: string; price?: number };
 type MenuGroup = { key: string; label: string; items: MenuItem[] };
@@ -24,7 +25,7 @@ export function TreatmentMenu({ groups }: { groups: MenuGroup[] }) {
   }, [active]);
   return (
     <div className="grid gap-10">
-      <fieldset className="flex flex-wrap gap-2">
+      <fieldset className="inline-flex min-w-0 max-w-full justify-self-start gap-1 overflow-x-auto rounded-pill bg-paper-2 p-1">
         <legend className="visually-hidden">Treatment category</legend>
         {groups.map((g, i) => (
           <span key={g.key}>
@@ -39,7 +40,7 @@ export function TreatmentMenu({ groups }: { groups: MenuGroup[] }) {
             />
             <label
               htmlFor={`menu-${g.key}`}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-rule px-5 text-sm transition-colors duration-[var(--dur-micro)] hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-pill px-3.5 text-sm font-medium text-muted sm:px-5 transition-[background-color,color,box-shadow] duration-[var(--dur-short)] ease-[var(--ease-out)] hover:text-ink peer-checked:bg-paper peer-checked:text-ink peer-checked:shadow-card peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
             >
               {g.label}
               <span className="num opacity-70">{g.items.length}</span>
@@ -50,23 +51,29 @@ export function TreatmentMenu({ groups }: { groups: MenuGroup[] }) {
       <div ref={panelsRef} className="grid">
       {groups.map(({ key, ...g }, i) => (
         <div key={key} id={`menu-panel-${key}`} data-panel={i} hidden={i !== active} className="grid gap-6">
-        <ul className="border-t border-rule" data-reveal>
+        <ul className="grid gap-4 sm:grid-cols-2">
           {g.items.map((t) => (
-            <li key={t.slug} className="group relative grid gap-2 border-b border-rule py-6 md:grid-cols-12 md:gap-[var(--gap-columns)]">
-              <h3 className="text-title md:col-span-5">
-                <Link href={`/treatments/${t.slug}`} className="after:absolute after:inset-0 group-hover:text-accent">
+            <li
+              key={t.slug}
+              className="group relative grid content-start gap-3 rounded-tile border border-rule bg-paper-2 p-6 transition-[transform,border-color] duration-[var(--dur-short)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-ink focus-within:border-ink md:p-8"
+            >
+              <h3 className="text-title">
+                <Link href={`/treatments/${t.slug}`} className="after:absolute after:inset-0 after:rounded-tile group-hover:text-accent">
                   {t.name}
                 </Link>
               </h3>
-              <p className="text-muted md:col-span-5">{t.summary}</p>
-              <p className="text-sm font-semibold text-accent md:col-span-2 md:text-right">
-                {t.price ? <span className="num">From ₹{t.price.toLocaleString("en-IN")}</span> : "Details"}
-              </p>
+              <p className="text-muted">{t.summary}</p>
+              {t.price ? (
+                <p className="text-sm font-semibold text-accent">
+                  <span className="num">From ₹{t.price.toLocaleString("en-IN")}</span>
+                </p>
+              ) : null}
             </li>
           ))}
         </ul>
-        <Link href={`/treatments#${key}`} className="justify-self-start font-semibold text-accent underline decoration-1 underline-offset-4 hover:text-ink">
+        <Link href={`/treatments#${key}`} className={`${moreLinkClass} justify-self-start`}>
           See the {g.label.toLowerCase()} treatments with photos
+          <MoreChevron />
         </Link>
         </div>
       ))}

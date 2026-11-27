@@ -1,6 +1,6 @@
 /* Hallmark · shape: Catalogue (swapped from draw bc4617's Letter, which avoids transactional pages; the treatment menu is an inventory) · genre: editorial · theme: brand · redesign: full
- * paper: oklch(97% 0.006 220) · accent: oklch(46% 0.06 222) · display: Marcellus · body: Montserrat · hero: Counter · nav: masthead · footer: colophon block · signature: the concern counter, pick what bothers you and book that treatment on WhatsApp
- * axes: light/roman-serif/cool · posture: committed (the brochure charcoal carries the hero, the bands and the footer) · contrast: pass · fold: pass · draw: bc4617 · brand: Gloveda Revive (spec 2026-11-27) · v2.0.0 */
+ * paper: oklch(97% 0.006 220) · accent: oklch(46% 0.06 222) · display: Marcellus · body: Montserrat · hero: Poster (owner's request) · nav: one-row bar (owner's request) · footer: index columns (two audiences and a clinic list are a real sitemap) · signature: the concern counter, pick what bothers you and book that treatment on WhatsApp · finish: Apple-like (owner's request, 2026-11-27): 20px cards, 12px fields, 28px sheets, pill buttons, chevron links, frosted header and booking bar, light page heroes
+ * axes: light/roman-serif/cool · posture: committed (the brochure charcoal carries the photo heroes, one band per page and the footer; light and grey sections alternate between) · contrast: pass · fold: pass · draw: bc4617 · brand: Gloveda Revive (spec 2026-11-27) · v2.1.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, the brochure photos are 190 to 1124px wide, so no photo runs past half the container and the charcoal bands and type carry the page */
 /* Hallmark · reworded "clinics-title" to "book-title" · the home sections were recomposed; their content moved to /about */
 /* Hallmark · reworded "offers-title" to "speciality-title" · the home sections were recomposed; their content moved to /about */
@@ -12,6 +12,10 @@
 /* Hallmark · waive 44c · inner pages use a Banner hero of breadcrumbs, the h1 and one line, ending near 600px · catalogue, clinic and about pages start their content above the fold on purpose */
 /* Hallmark · waive 49b · the wrapping links are the clinic's own treatment names, up to 52 characters (Saffron Glow Facial with Needle-Free Mesotherapy) · the names are the brochure's and cannot be shortened */
 /* Hallmark · dismissed 77 · /clinics is the clinic chooser; its length follows the number of published clinics (one today) */
+/* Hallmark · waive 59 · the 24px gap is the "Here for a treatment?" band under the home hero · a slim client-door band, not a section, so it sits tight to the hero by design */
+/* Hallmark · waive 29 · frosted glass on the header and the clinic booking bar · owner's request for an Apple-like finish; the glass is ink at 90%, so text on it stays above 4.5:1 (axe pass) */
+/* Hallmark · waive 72 · the measured box is the rounded FAQ list on /faq and the clinic pages, and the text past its edge is the answer inside a closed question · closed answers keep their layout at zero height so they can slide open; nothing is visible past the edge */
+/* Hallmark · waive 78 · the 25px h2s on /faq, /ayurveda-centre, /terms, /privacy and /cookies are item headings: questions, speciality clinics and policy clauses · those pages hold one list each with no section heads, and the items stay h2 so the heading order runs h1 then h2 */
 /* Hallmark · dismissed 54 · FaqRows renders its own h2 (SectionHead) inside the clinic page section */
 @import "tailwindcss";
 @import "./tokens.css";
@@ -96,19 +100,76 @@ html.lenis body { height: auto; }
 }
 
 /*
+ * Customizable select (Chromium 135+): the open list becomes a brand panel with
+ * roomy 44px options, a tinted selected row and a short fade. Other browsers
+ * keep their native list; the closed control looks the same everywhere.
+ */
+@supports (appearance: base-select) {
+  .field-select,
+  .field-select::picker(select) {
+    appearance: base-select;
+  }
+  .field-select::picker-icon {
+    display: none; /* the component draws its own chevron */
+  }
+  .field-select::picker(select) {
+    min-width: anchor-size(width);
+    max-height: min(22rem, 60dvh);
+    margin-block: var(--space-2xs);
+    padding: var(--space-2xs);
+    overflow-y: auto;
+    border: 0;
+    border-radius: var(--radius-field);
+    background: var(--color-paper);
+    box-shadow: 0 16px 40px -16px color-mix(in oklab, var(--color-ink) 45%, transparent);
+    transition:
+      opacity var(--dur-short) var(--ease-out),
+      transform var(--dur-short) var(--ease-out);
+  }
+  /* Entry only: the list starts slightly raised and transparent, then settles */
+  @starting-style {
+    .field-select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  .field-select option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: 8px;
+    color: var(--color-ink);
+    font-size: var(--text-md);
+    cursor: pointer;
+  }
+  .field-select option:hover,
+  .field-select option:focus-visible {
+    background: var(--color-paper-2);
+    outline: none;
+  }
+  .field-select option:checked {
+    background: var(--color-teal-soft);
+    font-weight: 600;
+  }
+  .field-select option::checkmark {
+    color: var(--color-accent);
+  }
+}
+
+/*
  * Motion (anime.js, src/components/motion.tsx). Elements that animate in are
  * hidden only while `js-motion` is on, which the boot script in <head> sets
  * when the visitor allows motion and removes if the script never runs.
  * Reduced motion and no-script both show everything at rest.
  */
 html.js-motion [data-hero-item],
-html.js-motion [data-hero-media],
 html.js-motion [data-reveal] > * {
   opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   html.js-motion [data-hero-item],
-  html.js-motion [data-hero-media],
   html.js-motion [data-reveal] > * {
     opacity: 1;
   }
@@ -116,4 +177,20 @@ html.js-motion [data-reveal] > * {
 /* Headline words rise individually; inline-block keeps them on the baseline */
 [data-hero] h1 [data-word] {
   display: inline-block;
+}
+
+/* FAQ rows open and close smoothly where the browser can animate to height: auto */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .faq-row::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--dur-long) var(--ease-out),
+      content-visibility var(--dur-long) allow-discrete;
+  }
+  .faq-row[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-row::details-content { transition: none; }
 }

@@ -3,15 +3,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/auth";
 import { logout } from "../actions";
+import { AdminNavLinks } from "../nav-links";
 
 // The admin panel reads the session cookie on every request; navigations may block.
 export const instant = false;
 
-const links = [
-  { href: "/admin", label: "Overview" },
-  { href: "/admin/clinics", label: "Clinics & spas" },
-  { href: "/admin/enquiries", label: "Enquiries" },
-];
 
 async function AdminIdentity() {
   const admin = await requireAdmin();
@@ -39,16 +35,12 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
         </Link>
         <nav aria-label="Admin">
           <ul className="flex gap-1 overflow-x-auto lg:grid">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="block whitespace-nowrap rounded-xs px-3 py-2 text-sm text-fg-inverse-muted hover:bg-ink-2 hover:text-paper">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+            <Suspense fallback={null}>
+              <AdminNavLinks />
+            </Suspense>
             <li>
-              <Link href="/" className="block whitespace-nowrap rounded-xs px-3 py-2 text-sm text-fg-inverse-muted hover:bg-ink-2 hover:text-paper" target="_blank">
-                View site ↗
+              <Link href="/" className="flex min-h-11 items-center whitespace-nowrap rounded-xs px-3 text-sm text-fg-inverse-muted hover:bg-ink-2 hover:text-paper" target="_blank">
+                View the website
               </Link>
             </li>
           </ul>

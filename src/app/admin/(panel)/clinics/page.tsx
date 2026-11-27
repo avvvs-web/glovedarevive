@@ -5,6 +5,7 @@ import { getDb, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { kindLabel } from "@/lib/clinics";
 import { setClinicStatus } from "../../actions";
+import { SubmitButton } from "../../submit-button";
 import { AdminSkeleton, Notice, PageTitle, StatusPill } from "../../ui";
 
 export const metadata = { title: "Clinics & spas" };
@@ -53,9 +54,7 @@ async function ClinicList({ searchParams }: { searchParams: PageProps<"/admin/cl
                     <form action={setClinicStatus}>
                       <input type="hidden" name="id" value={c.id} />
                       <input type="hidden" name="status" value={c.status === "published" ? "draft" : "published"} />
-                      <button type="submit" className="text-teal-700 hover:underline">
-                        {c.status === "published" ? "Unpublish" : "Publish"}
-                      </button>
+                      <SubmitButton pendingLabel="Saving…" className="text-teal-700 hover:underline">{c.status === "published" ? "Unpublish" : "Publish"}</SubmitButton>
                     </form>
                     <Link href={`/admin/clinics/${c.id}`} className="text-teal-700 hover:underline">
                       Edit

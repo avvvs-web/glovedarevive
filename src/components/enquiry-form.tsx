@@ -1,7 +1,7 @@
 "use client";
 
 import { keepValuesOnSubmit } from "@/lib/form";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
 import { Button, Field, Select, TextArea } from "./ui";
 
@@ -20,10 +20,15 @@ export function EnquiryForm({
 }) {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, { status: "idle" });
   const err = state.status === "error" ? state.fieldErrors ?? {} : {};
+  const successRef = useRef<HTMLDivElement>(null);
+  // Move focus to the confirmation so keyboard and screen-reader users land on it.
+  useEffect(() => {
+    if (state.status === "success") successRef.current?.focus();
+  }, [state.status]);
 
   if (state.status === "success") {
     return (
-      <div role="status" className="rounded-xs border border-teal-200 bg-teal-50 p-8">
+      <div ref={successRef} tabIndex={-1} role="status" className="rounded-field bg-paper-2 p-8 focus-visible:outline-2 focus-visible:outline-focus">
         <p className="font-display text-3xl text-ink">Request received</p>
         <p className="mt-3 text-fg-muted">{state.message}</p>
       </div>
@@ -39,10 +44,10 @@ export function EnquiryForm({
         <input id="f-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Your name" name="name" autoComplete="name" required error={err.name} />
-        <Field label="Phone or WhatsApp" name="phone" type="tel" inputMode="tel" autoComplete="tel" required error={err.phone} placeholder="+91" />
+        <Field label="Your name" name="name" autoComplete="name" enterKeyHint="next" required error={err.name} />
+        <Field label="Phone or WhatsApp" name="phone" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" required error={err.phone} placeholder="+91" />
       </div>
-      <Field label="Email (optional)" name="email" type="email" autoComplete="email" error={err.email} />
+      <Field label="Email (optional)" name="email" type="email" autoComplete="email" enterKeyHint="next" error={err.email} />
       {kind === "booking" ? (
         <div className="grid gap-5 sm:grid-cols-2">
           {clinics.length > 0 && (
@@ -78,7 +83,7 @@ export function EnquiryForm({
         </p>
       )}
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending} aria-busy={pending || undefined} className="w-full rounded-pill! sm:w-auto sm:px-10">
           {pending ? "Sending…" : kind === "partner" ? "Send partner enquiry" : "Request a call back"}
         </Button>
         <p className="text-xs text-fg-muted">We only use your details to reply to this request.</p>

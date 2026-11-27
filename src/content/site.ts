@@ -7,11 +7,11 @@ export const site = {
   name: "Gloveda Revive",
   shortName: "Revive",
   legalParent: "Arya Vaidya Vilasini Vaidya Sala",
-  parentShort: "AVVS",
+  parentShort: "AVVVS",
   category: "Ayur-Medi Cosmetic Clinic & Treatment Centre",
   tagline: "Ayurvedic skin & hair care for everyday life",
   description:
-    "Gloveda Revive is an Ayur-Medi cosmetic clinic and treatment centre from the house of Arya Vaidya Vilasini Vaidya Sala (est. 1921). Doctor-led Ayurvedic facials, hair and scalp therapies and speciality Ayurveda clinics at everyday prices, starting in Kannur, Kerala.",
+    "Gloveda Revive is an Ayur-Medi cosmetic clinic franchise from the house of Arya Vaidya Vilasini Vaidya Sala (est. 1921), first established at AVVVS Ayur Speciality Clinic, Kozhikode. Doctor-led Ayurvedic facials and hair and scalp therapies that combine traditional formulations with modern skin and hair care technologies, at everyday prices.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.glovedarevive.com").replace(/\/$/, ""),
   founded: 1921,
   yearsOfLegacy: "105+",
@@ -74,7 +74,7 @@ export const story = {
     {
       title: "Advanced",
       subtitle: "Cosmetology technology",
-      text: "Modern techniques such as needle-free mesotherapy, medi-suction and microdermabrasion, paired with time-tested Ayurvedic protocols.",
+      text: "Ayur-Medi infused hydra suction, microdermabrasion, microneedling, meso-electroporation and LED light therapy, alongside our formulations.",
     },
     {
       title: "Personalised",
@@ -130,7 +130,7 @@ export const heritage = {
     { when: "1921", text: "Arya Vaidya Vilasini Vaidya Sala is founded in Kozhikode." },
     { when: "Decades", text: "Clinical Ayurvedic practice and formulation refinement in our own manufacturing unit." },
     { when: "Gloveda Experience", text: "The lineage enters luxury cosmetic wellness at Kerala's finest resorts." },
-    { when: "Today", text: "Gloveda Revive brings the same care to everyday clinics, starting in Kannur." },
+    { when: "Today", text: "Gloveda Revive, first established at AVVVS Ayur Speciality Clinic in Kozhikode, brings the same care to everyday clinics across Kerala." },
   ],
 } as const;
 
@@ -161,7 +161,7 @@ export const partner = {
     { title: "Proven Ayurvedic formulations", text: "Proprietary blends from our own manufacturing unit, unavailable elsewhere." },
     { title: "SOPs and doctor-supported protocols", text: "Every treatment standardised with physician oversight." },
     { title: "Staff training and operations support", text: "Onboarding, ongoing education and quality checks for your team." },
-    { title: "A trusted heritage brand", text: "105+ years of AVVS reputation working for your location from day one." },
+    { title: "A trusted heritage brand", text: "105+ years of AVVVS reputation working for your location from day one." },
     { title: "Retail products for home care", text: "Take-home Ayurvedic skincare that keeps clients coming back." },
   ],
   pathways: [
@@ -171,3 +171,17 @@ export const partner = {
     { title: "Hospitals and polyclinics", text: "Offer Ayurvedic skin and hair care as a department of its own." },
   ],
 } as const;
+
+/** From the official AVVVS clinic page for Gloveda Revive. */
+export const facialBenefits = [
+  "Customised Ayurvedic skincare formulations",
+  "Modern technologies that improve skin resurfacing and product absorption",
+  "Face contouring and lymphatic drainage techniques",
+  "Therapeutic facial massage that releases deep muscle tension",
+  "Marma point stimulation for rejuvenation",
+  "Intense hydration, nourishment and anti-ageing care",
+  "Doctor-led procedures tailored to your skin",
+] as const;
+
+export const medicalDisclaimer =
+  "Information on this site is general and is not a substitute for a consultation with a doctor. Treatment plans are chosen with the doctor after a consultation.";

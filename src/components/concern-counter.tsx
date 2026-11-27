@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { animateSwap } from "./motion";
+import { MoreChevron, moreLinkClass } from "./ui";
 
 export type CounterOption = {
   concern: string;
@@ -29,7 +30,7 @@ export function ConcernCounter({ options, whatsapp }: { options: CounterOption[]
   const message = encodeURIComponent(`Hi Gloveda Revive, I'd like to book the ${current.treatment.name} (for ${current.concern.toLowerCase()}).`);
 
   return (
-    <div className="on-paper grid gap-8 rounded-card bg-paper p-6 text-ink sm:p-10">
+    <div className="on-paper grid gap-8 rounded-sheet bg-paper p-6 shadow-lift text-ink sm:p-10">
       <fieldset className="grid gap-4">
         <legend className="mb-4 font-display text-title text-ink">What would you like help with?</legend>
         <div className="flex flex-wrap gap-2">
@@ -64,15 +65,16 @@ export function ConcernCounter({ options, whatsapp }: { options: CounterOption[]
             href={`https://wa.me/${whatsapp}?text=${message}`}
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-12 items-center justify-center rounded-pill bg-ink px-6 font-semibold text-paper transition-colors duration-[var(--dur-short)] hover:bg-ink-2 active:translate-y-px"
+            className="inline-flex min-h-12 items-center justify-center rounded-pill bg-ink px-6 font-semibold text-paper transition-[background-color,transform] duration-[var(--dur-short)] hover:bg-ink-2 active:scale-[0.97]"
           >
             Book on WhatsApp
           </a>
           <Link
             href={`/treatments/${current.treatment.slug}`}
-            className="font-semibold text-accent underline decoration-1 underline-offset-4 hover:text-ink"
+            className={moreLinkClass}
           >
             How the treatment works
+            <MoreChevron />
           </Link>
         </div>
       </div>

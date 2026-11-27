@@ -1,21 +1,21 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SpecialityBento } from "@/components/speciality-bento";
+import { Suspense } from "react";
 import { HeritageSeal } from "@/components/brand";
 import { BookingBar } from "@/components/booking-bar";
 import { ConcernCounter } from "@/components/concern-counter";
 import { JsonLd } from "@/components/json-ld";
+import { PhotoHero } from "@/components/photo-hero";
 import { FaqRows, VisitSection } from "@/components/sections";
 import { TreatmentMenu } from "@/components/treatment-menu";
-import { Breadcrumbs, Section, SectionHead, TextLink, Words } from "@/components/ui";
+import { Breadcrumbs, ButtonLink, MoreChevron, moreLinkClass, Section, SectionHead, TextLink, Words } from "@/components/ui";
 import { faqs } from "@/content/faq";
-import { site, specialityClinics } from "@/content/site";
+import { site } from "@/content/site";
 import { categories, concernMap, getTreatment, shortName, treatments, type TreatmentCategory } from "@/content/treatments";
 import { clinicWhatsapp, formatAddress, formatHours, getPublishedClinic, getPublishedClinics } from "@/lib/clinics";
 import { breadcrumbLd, clinicLd, faqLd, pageMetadata } from "@/lib/seo";
 
-// Unknown clinic slugs render on first visit (then cache), so this route may block.
-export const instant = false;
 
 export async function generateStaticParams() {
   const clinics = await getPublishedClinics();
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<"/clinics/[slug]">)
  * the menu shows only what this clinic offers, and the close carries its
  * address, hours and phone. Every clinic added in the admin gets this page.
  */
-export default async function ClinicPage({ params }: PageProps<"/clinics/[slug]">) {
+async function ClinicContent({ params }: Pick<PageProps<"/clinics/[slug]">, "params">) {
   const { slug } = await params;
   const c = await getPublishedClinic(slug);
   if (!c) notFound();
@@ -83,24 +83,73 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[slug]"
     <>
       <JsonLd data={[clinicLd(c), faqLd(qa), breadcrumbLd(trail)]} />
 
-      {/* Hero: Counter, booking with this clinic is the visual */}
-      <section className="on-ink" aria-labelledby="hero-title" data-hero>
-        <div className="container grid items-center gap-[var(--space-2xl)] pt-8 pb-[var(--section-gap-s)] lg:min-h-[calc(100dvh-9rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div className="grid content-center gap-8">
+      {/* Hero: Poster with the clinic's own photo; the counter panel books with this clinic */}
+      <PhotoHero
+        src={c.imageUrl ?? "/images/facial-treatment-room.jpg"}
+        alt={c.imageAlt ?? `Inside ${c.name}`}
+        side="left"
+        position="60% 50%"
+        labelledBy="hero-title"
+      >
+        <div className="container grid items-center gap-x-[var(--space-2xl)] gap-y-10 pt-8 pb-[var(--section-gap-s)] lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_auto]">
+          <div className="grid content-end gap-7 lg:col-start-1 lg:row-start-1">
             <Breadcrumbs trail={trail} />
             <h1 id="hero-title" className="text-on-ink" data-hero-item suppressHydrationWarning>
               <Words text={`Ayurvedic skin and hair care in ${c.city}`} />
             </h1>
-            <p className="lead text-on-ink-muted" data-hero-item suppressHydrationWarning>{c.tagline ?? "Doctor-led facials and scalp therapies from a 105-year-old Ayurveda house."}</p>
-            <HeritageSeal className="w-14" />
+            <p className="lead text-on-ink" data-hero-item suppressHydrationWarning>
+              {c.tagline ?? "Doctor-led facials and scalp therapies from a 105-year-old Ayurveda house."}
+            </p>
+            <HeritageSeal className="hidden w-14 lg:block" />
           </div>
           {counter.length > 0 && (
-            <div data-hero-item suppressHydrationWarning>
+            <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1" data-hero-item suppressHydrationWarning>
               <ConcernCounter options={counter} whatsapp={whatsapp} />
             </div>
           )}
+          {/* Fact strip: where, how to call, when */}
+          <dl className="grid content-start gap-4 border-t border-ink-rule pt-5 text-sm sm:grid-cols-3 lg:col-start-1 lg:row-start-2 lg:grid-cols-1 xl:grid-cols-3" data-hero-item suppressHydrationWarning>
+            <div className="grid content-start gap-1">
+              <dt className="text-on-ink-muted">Address</dt>
+              <dd className="text-on-ink">
+                <span className="block">
+                  {c.addressLine1}, {c.city}
+                </span>
+                {c.mapUrl && (
+                  <a href={c.mapUrl} target="_blank" rel="noopener" className={`${moreLinkClass} text-teal`}>
+                    Get directions
+                    <MoreChevron />
+                  </a>
+                )}
+              </dd>
+            </div>
+            <div className="grid content-start gap-1">
+              <dt className="text-on-ink-muted">Call or WhatsApp</dt>
+              <dd>
+                <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center whitespace-nowrap text-on-ink transition-colors hover:text-teal">
+                  {c.phone}
+                </a>
+              </dd>
+            </div>
+            <div className="grid content-start gap-1">
+              <dt className="text-on-ink-muted">Opening hours</dt>
+              <dd className="text-on-ink">
+                {hours.length ? (
+                  hours.map((h) => (
+                    <span key={h.days} className="num block">
+                      {h.days}: {h.time}
+                    </span>
+                  ))
+                ) : (
+                  <span className="fill" data-fill="hours">
+                    To be confirmed, please call
+                  </span>
+                )}
+              </dd>
+            </div>
+          </dl>
         </div>
-      </section>
+      </PhotoHero>
 
       {/* The menu: Switcher, only what this clinic offers */}
       <Section aria-labelledby="menu-title">
@@ -137,28 +186,22 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[slug]"
               Made in Kozhikode
             </h2>
             <p className="text-muted">
-              Every formulation comes from the AVVS manufacturing unit in Kozhikode, which has made Ayurvedic medicines for over a century.
+              Every formulation comes from the AVVVS manufacturing unit in Kozhikode, which has made Ayurvedic medicines for over a century.
             </p>
+            <div>
+              <ButtonLink href="#book" variant="secondary">
+                Book at {c.name}
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Speciality clinics: Rows */}
       <Section tone="paper-2" aria-labelledby="speciality-title">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
-          <SectionHead id="speciality-title" title="Ayurveda beyond the face" lead="Speciality clinics run by our physicians." className="lg:col-span-4 lg:self-start" />
-          <ul className="border-t border-rule lg:col-span-8" data-reveal>
-            {specialityClinics.map((s) => (
-              <li key={s.slug} className="grid gap-1 border-b border-rule py-6 md:grid-cols-8 md:gap-[var(--gap-columns)]">
-                <h3 className="text-title md:col-span-3">
-                  <Link href={`/ayurveda-centre#${s.slug}`} className="hover:text-accent">
-                    {s.name}
-                  </Link>
-                </h3>
-                <p className="text-muted md:col-span-5">{s.text}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-10">
+          <SectionHead id="speciality-title" title="Ayurveda beyond the face" lead="Speciality clinics run by our physicians." />
+          <SpecialityBento />
         </div>
       </Section>
 
@@ -177,8 +220,24 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[slug]"
         <FaqRows items={qa} title={`Before your visit in ${c.city}`} id="clinic-faq" />
       </Section>
 
-      <VisitSection clinic={c} />
+      <VisitSection clinic={c} tone="paper" />
       <BookingBar clinicName={c.name} phone={c.phone} whatsapp={whatsapp} />
     </>
   );
+}
+
+/**
+ * The URL is read inside Suspense, so an unlisted slug gets an instant shell
+ * and then streams in (and is cached), per the Next 16 ISR guide.
+ */
+export default function Page(props: PageProps<"/clinics/[slug]">) {
+  return (
+    <Suspense fallback={<HeroFallback />}>
+      <ClinicContent params={props.params} />
+    </Suspense>
+  );
+}
+
+function HeroFallback() {
+  return <div className="on-ink min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-5rem)]" aria-busy="true" />;
 }

@@ -13,7 +13,7 @@ export function Logo({ tone = "on-ink", size = "md", className }: { tone?: "on-i
   );
 }
 
-/** "Since 1921, from the house of AVVS" heritage seal from the brochure. */
+/** "Since 1921" heritage seal of Arya Vaidya Vilasini Vaidya Sala (AVVVS), from the brochure. */
 export function HeritageSeal({ className }: { className?: string }) {
   return (
     <Image

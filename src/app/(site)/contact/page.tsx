@@ -16,7 +16,7 @@ export default function ContactPage() {
         lead="Request a call back and the clinic will confirm a time. Not sure which treatment you need? Our doctor will advise."
         trail={[{ name: "Contact", path: "/contact" }]}
       />
-      <VisitSection heading="Find the clinic" />
+      <VisitSection heading="Find the clinic" tone="paper" />
     </>
   );
 }

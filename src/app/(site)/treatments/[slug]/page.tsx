@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { TreatmentCard } from "@/components/cards";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
@@ -9,8 +9,6 @@ import { site } from "@/content/site";
 import { categories, getTreatment, shortName, treatments } from "@/content/treatments";
 import { faqLd, pageMetadata, treatmentLd } from "@/lib/seo";
 
-// Every treatment is prerendered; an unknown slug renders a 404 on request.
-export const instant = false;
 
 export function generateStaticParams() {
   return treatments.map((t) => ({ slug: t.slug }));
@@ -28,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/treatments/[slug]
   });
 }
 
-export default async function TreatmentPage({ params }: PageProps<"/treatments/[slug]">) {
+async function TreatmentContent({ params }: Pick<PageProps<"/treatments/[slug]">, "params">) {
   const { slug } = await params;
   const t = getTreatment(slug);
   if (!t) notFound();
@@ -54,6 +52,7 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
     <>
       <JsonLd data={[treatmentLd(t), faqLd(qa)]} />
       <PageHero
+        media={t.image}
         title={name}
         lead={t.summary}
         trail={[
@@ -73,9 +72,9 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
 
       <section className="section">
         <div className="container grid gap-12 lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
-          <div className="grid content-start gap-12 lg:col-span-6">
-            <p className="text-display-s font-display leading-tight text-ink">{t.description}</p>
-            <dl className="grid gap-8 border-t border-rule pt-8 sm:grid-cols-2">
+          <div className="grid content-start gap-12 lg:col-span-12 lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
+            <p className="lead max-w-[62ch] text-ink lg:col-span-6">{t.description}</p>
+            <dl className="grid gap-8 border-t border-rule pt-8 sm:grid-cols-2 lg:col-span-6 lg:border-t-0 lg:pt-0">
               <div className="grid content-start gap-3">
                 <dt className="text-sm font-semibold text-ink">Helps with</dt>
                 <dd>
@@ -106,9 +105,6 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
               </div>
             </dl>
           </div>
-          <figure className="photo-frame relative m-0 aspect-[4/5] overflow-hidden rounded-card bg-paper-3 lg:sticky lg:top-8 lg:col-span-5 lg:col-start-8 lg:self-start">
-            <Image src={t.image.src} alt={t.image.alt} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-          </figure>
         </div>
       </section>
 
@@ -137,4 +133,20 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
       <VisitSection defaultTreatment={name} heading={`Book the ${name}`} />
     </>
   );
+}
+
+/**
+ * The URL is read inside Suspense, so an unlisted slug gets an instant shell
+ * and then streams in (and is cached), per the Next 16 ISR guide.
+ */
+export default function Page(props: PageProps<"/treatments/[slug]">) {
+  return (
+    <Suspense fallback={<HeroFallback />}>
+      <TreatmentContent params={props.params} />
+    </Suspense>
+  );
+}
+
+function HeroFallback() {
+  return <div className="on-ink min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-5rem)]" aria-busy="true" />;
 }

@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { FeatureGrid } from "@/components/feature-grid";
+import { benefitIcons, pathwayIcons, pillarIcons } from "@/components/icon-sets";
 import { JsonLd } from "@/components/json-ld";
+import { PhotoHero } from "@/components/photo-hero";
 import { FaqRows } from "@/components/sections";
 import { ButtonLink, Section, SectionHead, TextLink, Words } from "@/components/ui";
 import { partnerFaqs } from "@/content/faq";
@@ -20,6 +23,7 @@ const homeMeta = pageMetadata({
 export const metadata = { ...homeMeta, title: { absolute: homeMeta.title as string } };
 
 
+
 export default async function PartnershipHome() {
   const clinics = await getPublishedClinics();
   const keys = Object.keys(categories) as TreatmentCategory[];
@@ -28,35 +32,27 @@ export default async function PartnershipHome() {
     <>
       <JsonLd data={faqLd(partnerFaqs)} />
 
-      {/* Hero: Stage, the text beside a large photograph */}
-      <section className="on-ink" aria-labelledby="hero-title" data-hero>
-        <div className="container grid items-center gap-[var(--space-2xl)] pt-10 pb-[var(--section-gap-s)] lg:min-h-[calc(100dvh-9rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div className="grid content-center gap-8">
+      {/* Hero: Poster, the photograph fills the screen; text on its darker right side */}
+      <PhotoHero src="/images/doctor-led-facial.jpg" alt="A Gloveda doctor treating a client's skin with a medi-facial wand" side="right" position="35% 50%" labelledBy="hero-title">
+        <div className="container grid min-h-[calc(100svh-5rem)] content-end pt-24 pb-[var(--section-gap-s)] lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12 lg:content-center lg:gap-[var(--gap-columns)]">
+          <div className="grid gap-8 lg:col-span-6 lg:col-start-7">
             <h1 id="hero-title" className="text-on-ink" data-hero-item suppressHydrationWarning>
               <Words text="Bring Gloveda Revive to your town" />
             </h1>
-            <p className="lead text-on-ink-muted" data-hero-item suppressHydrationWarning>A 105-year-old Ayurveda house, with formulations, protocols and training ready.</p>
+            <p className="lead text-on-ink" data-hero-item suppressHydrationWarning>
+              A 105-year-old Ayurveda house, with formulations, protocols and training ready.
+            </p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4" data-hero-item suppressHydrationWarning>
               <ButtonLink href="#partner" variant="on-ink">
                 Start a partnership
               </ButtonLink>
-              <Link href="/clinics" className="font-semibold text-on-ink underline decoration-ink-rule underline-offset-4 hover:decoration-teal">
+              <TextLink href="/clinics" className="text-on-ink">
                 Find a Revive clinic
-              </Link>
+              </TextLink>
             </div>
           </div>
-          <figure className="photo-frame relative m-0 aspect-[4/3] overflow-hidden rounded-card bg-ink-2 lg:aspect-auto lg:h-[min(68dvh,40rem)]" data-hero-media suppressHydrationWarning>
-            <Image
-              src="/images/doctor-led-facial.jpg"
-              alt="A Gloveda doctor treating a client's skin with a medi-facial wand"
-              fill
-              priority
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-cover"
-            />
-          </figure>
         </div>
-      </section>
+      </PhotoHero>
 
       {/* Client door: anyone here for a treatment leaves in one click */}
       <section aria-labelledby="client-door-title" className="border-b border-rule bg-paper-2">
@@ -76,9 +72,9 @@ export default async function PartnershipHome() {
               </li>
             ))}
             <li>
-              <Link href="/treatments" className="inline-flex min-h-11 items-center px-3 text-sm font-semibold text-accent underline underline-offset-4 hover:text-ink">
+              <TextLink href="/treatments" className="px-3 text-sm">
                 See the treatment menu
-              </Link>
+              </TextLink>
             </li>
           </ul>
         </div>
@@ -88,28 +84,66 @@ export default async function PartnershipHome() {
       <Section aria-labelledby="pathways-title">
         <div className="grid gap-12">
           <SectionHead id="pathways-title" title="Four ways to partner" lead={partner.lead} />
-          <ul className="grid gap-x-[var(--gap-columns)] gap-y-10 border-t border-ink pt-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
-            {partner.pathways.map((p) => (
-              <li key={p.title} className="grid content-start gap-3">
-                <h3 className="text-title">{p.title}</h3>
-                <p className="text-muted">{p.text}</p>
-              </li>
-            ))}
-          </ul>
+          <FeatureGrid items={partner.pathways} icons={pathwayIcons} />
+        </div>
+      </Section>
+
+      {/* The brand partners carry: Statement and pillars on the charcoal ground */}
+      <Section tone="ink" aria-labelledby="heritage-title">
+        <div className="grid gap-16">
+          <div className="grid gap-8">
+            <h2 id="heritage-title" className="max-w-[26ch] text-display-s text-on-ink">
+              Your centre carries a name Kerala has trusted since 1921.
+            </h2>
+            <p className="lead text-on-ink-muted">
+              Gloveda comes from {site.legalParent}, Kozhikode. Every formulation is made in its own manufacturing unit.
+            </p>
+          </div>
+          <FeatureGrid items={pillars} icons={pillarIcons} surface="ink" />
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <TextLink href="#partner" className="text-teal hover:text-on-ink">
+              Start a partnership conversation
+            </TextLink>
+            <TextLink href="/about" className="text-teal hover:text-on-ink">
+              Read the story of the Vaidya Sala
+            </TextLink>
+          </div>
         </div>
       </Section>
 
       {/* What partners get: Rows */}
       <Section tone="paper-2" aria-labelledby="benefits-title">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
-          <SectionHead id="benefits-title" title="What every partner receives" className="lg:col-span-4 lg:self-start" />
-          <ul className="border-t border-rule lg:col-span-8" data-reveal>
-            {partner.benefits.map((b) => (
-              <li key={b.title} className="grid gap-1 border-b border-rule py-6 md:grid-cols-8 md:gap-[var(--gap-columns)]">
-                <h3 className="text-title md:col-span-3">{b.title}</h3>
-                <p className="text-muted md:col-span-5">{b.text}</p>
-              </li>
-            ))}
+          <div className="grid content-start gap-8 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+            <SectionHead id="benefits-title" title="What every partner receives" />
+            <figure className="photo-frame relative m-0 hidden aspect-[4/5] overflow-hidden rounded-card bg-paper-3 lg:block">
+              <Image
+                src="/images/ayurvedic-formulations.jpg"
+                alt="Gloveda Ayurvedic oils and formulations in clay vessels on a brass plate"
+                fill
+                sizes="(min-width: 1024px) 30vw, 0px"
+                className="object-cover"
+              />
+            </figure>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8" data-reveal>
+            {partner.benefits.map((b, i) => {
+              const Icon = benefitIcons[i];
+              return (
+                <li
+                  key={b.title}
+                  className={`grid content-start gap-4 rounded-tile border border-rule bg-paper p-6 md:p-8${i === partner.benefits.length - 1 && partner.benefits.length % 2 ? " sm:col-span-2" : ""}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden className="inline-flex size-10 shrink-0 items-center justify-center rounded-field bg-teal-soft text-accent">
+                      <Icon className="size-5" strokeWidth={1.5} />
+                    </span>
+                    <h3 className="text-title">{b.title}</h3>
+                  </div>
+                  <p className="text-muted">{b.text}</p>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </Section>
@@ -152,54 +186,29 @@ export default async function PartnershipHome() {
         </div>
       </Section>
 
-      {/* The brand partners carry: Statement and pillars on the charcoal ground */}
-      <Section tone="ink" aria-labelledby="heritage-title">
-        <div className="grid gap-16">
-          <div className="grid gap-8">
-            <h2 id="heritage-title" className="max-w-[26ch] text-display-s text-on-ink">
-              Your centre carries a name Kerala has trusted since 1921.
-            </h2>
-            <p className="lead text-on-ink-muted">
-              Gloveda comes from {site.legalParent}, Kozhikode. Every formulation is made in its own manufacturing unit.
-            </p>
-          </div>
-          <ul className="grid gap-x-[var(--gap-columns)] gap-y-10 border-t border-ink-rule pt-10 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
-            {pillars.map((p) => (
-              <li key={p.title} className="grid content-start gap-3">
-                <h3 className="text-title text-teal">{p.title}</h3>
-                <p className="text-on-ink-muted">{p.text}</p>
-              </li>
-            ))}
-          </ul>
-          <TextLink href="/about" className="text-teal hover:text-on-ink">
-            Read the story of the Vaidya Sala
-          </TextLink>
-        </div>
-      </Section>
-
       {/* Questions: Rows */}
       <Section tone="paper-2">
         <FaqRows items={partnerFaqs} title="Partnership questions" id="home-faq" />
       </Section>
 
       {/* The close: the partner enquiry */}
-      <section id="partner" aria-labelledby="partner-title" className="on-ink section">
+      <section id="partner" aria-labelledby="partner-title" className="section bg-paper">
         <div className="container grid gap-12 lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
           <div className="grid content-start gap-8 lg:col-span-5">
-            <h2 id="partner-title" className="text-on-ink">
+            <h2 id="partner-title" className="text-ink">
               Start a partnership conversation
             </h2>
-            <p className="lead text-on-ink-muted">Tell us about your location. We will share the partnership model, costs and timelines.</p>
-            <dl className="grid gap-1 border-t border-ink-rule pt-4">
-              <dt className="text-sm text-on-ink-muted">Prefer to talk? Call or WhatsApp</dt>
+            <p className="lead text-muted">Tell us about your location. We will share the partnership model, costs and timelines.</p>
+            <dl className="grid gap-1 border-t border-rule pt-4">
+              <dt className="text-sm text-muted">Prefer to talk? Call or WhatsApp</dt>
               <dd>
-                <a href={`tel:${site.phoneE164}`} className="font-display text-section text-on-ink hover:text-teal">
+                <a href={`tel:${site.phoneE164}`} className="font-display text-section text-ink transition-colors hover:text-accent">
                   {site.phone}
                 </a>
               </dd>
             </dl>
           </div>
-          <div className="on-paper rounded-card bg-paper p-6 text-ink sm:p-10 lg:col-span-7">
+          <div className="rounded-sheet border border-rule bg-paper p-6 text-ink shadow-lift sm:p-10 lg:col-span-7">
             <EnquiryForm kind="partner" />
           </div>
         </div>

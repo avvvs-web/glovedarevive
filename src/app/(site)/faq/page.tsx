@@ -22,7 +22,7 @@ export default function FaqPage() {
         trail={[{ name: "FAQ", path: "/faq" }]}
       />
       <Section>
-        <div className="lg:ml-[calc((100%+var(--gap-columns))/3)]">
+        <div className="mx-auto lg:w-10/12">
           <FaqRows headless />
         </div>
       </Section>

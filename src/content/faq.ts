@@ -8,7 +8,7 @@ import { site } from "./site";
 export const faqs: { q: string; a: string }[] = [
   {
     q: "What is Gloveda Revive?",
-    a: `Gloveda Revive is an Ayur-Medi cosmetic clinic and treatment centre from ${site.legalParent}, an Ayurvedic practice in Kozhikode, Kerala, founded in 1921. It offers doctor-led Ayurvedic facials, hair and scalp treatments and speciality Ayurveda clinics at everyday prices.`,
+    a: `Gloveda Revive is an Ayur-Medi cosmetic clinic franchise from ${site.legalParent}, an Ayurvedic practice in Kozhikode, Kerala, founded in 1921. It was first established at AVVVS Ayur Speciality Clinic, Kozhikode, and combines traditional Ayurvedic formulations with modern skin and hair care technologies at everyday prices.`,
   },
   {
     q: "How is Gloveda Revive different from Gloveda Experience?",
@@ -16,7 +16,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Where is Gloveda Revive located?",
-    a: "The first Gloveda Revive clinic is at Uthamam Building, 2nd floor, South Bazar, Kannur, Kerala 670002. New locations are listed on the Clinics page as they open.",
+    a: "Gloveda Revive was first established at AVVVS Ayur Speciality Clinic, 3rd floor, Kaloor Central, Annie Hall Road, opposite Kozhikode Railway Station, Kozhikode 673002. There is also a clinic at Uthamam Building, 2nd floor, South Bazar, Kannur 670002. New locations are listed on the Clinics page as they open.",
   },
   {
     q: "How do I book an appointment?",
@@ -24,7 +24,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Are Gloveda Revive treatments natural?",
-    a: "Yes. Treatments use 100% natural Ayurvedic formulations made in the AVVS manufacturing unit, which has over 100 years of experience. They are gentle, non-invasive and free from harsh chemicals.",
+    a: "Yes. Treatments use 100% natural Ayurvedic formulations made in the AVVVS manufacturing unit, which has over 100 years of experience. They are gentle, non-invasive and free from harsh chemicals.",
   },
   {
     q: "Who performs the treatments?",
@@ -68,7 +68,7 @@ export const partnerFaqs: { q: string; a: string }[] = [
   },
   {
     q: "What does a Gloveda Revive partner receive?",
-    a: "Proprietary Ayurvedic formulations from the AVVS manufacturing unit, SOPs with doctor-supported protocols, staff training and operations support, the Gloveda brand, and retail products for clients' home care.",
+    a: "Proprietary Ayurvedic formulations from the AVVVS manufacturing unit, SOPs with doctor-supported protocols, staff training and operations support, the Gloveda brand, and retail products for clients' home care.",
   },
   {
     q: "How much does a Gloveda Revive partnership cost?",

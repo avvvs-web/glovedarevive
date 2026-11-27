@@ -1,21 +1,84 @@
-render tier: 25 screenshots in C:\Users\arjun\Downloads\Gloveda Revive\.hallmark\shots (1280x800, 1440x900, 1920x1080 folds; 1440 and 375 full pages)
+render tier: 35 screenshots in C:\Users\arjun\Downloads\Gloveda Revive\.hallmark\shots (1280x800, 1440x900, 1920x1080 folds; 1440 and 375 full pages)
 http://localhost:3000/
-  WAIVED 44c :1 [1440px] hero runs past the 1440x900 fold (hero ends at 913px)
-  NOTE 58 :1 [1440px] 216 words on one screen (from y=4100) | fix: One idea per screen: cut to about 80 words, make the section an object
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.visually-hidden "Skip to content" | fix: A ring at 3:1 or better against the surface it is drawn over: --color-focus, or a ring colour per band
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Clinics"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Treatments"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Ayurveda centre"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Partnership"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Our heritage"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "FAQ"
+  REFLEX 59 :1 [1440px] smallest gap between sections is 24px (gaps: 24, 169, 288, 288, 288, 288, 310, 209) | fix: 120px or more between sections, by the --section-gap steps
+  WAIVED 49b :1 [1024px] link "Book a treatment" wraps to 2 lines (a.inline-flex.min-h-11)
+  WAIVED 49b :1 [1024px] link "Gloveda Experience" wraps to 2 lines (a.inline-flex.min-h-11)
+  NOTE 58 :1 [1440px] 207 words on one screen (from y=4250) | fix: One idea per screen: cut to about 80 words, make the section an object
 http://localhost:3000/about
-  WAIVED 44c :1 [1440px] hero ends at 605px of a 900px screen
-  NOTE 58 :1 [1440px] 172 words on one screen (from y=2800)
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.visually-hidden "Skip to content"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Clinics"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Treatments"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Ayurveda centre"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Partnership"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Our heritage"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "FAQ"
+  WAIVED 44c :1 [1440px] hero ends at 568px of a 900px screen
+  WAIVED 49b :1 [1024px] link "Book a treatment" wraps to 2 lines (a.inline-flex.min-h-11)
+  WAIVED 49b :1 [1024px] link "Gloveda Experience" wraps to 2 lines (a.inline-flex.min-h-11)
+  NOTE 58 :1 [1440px] 169 words on one screen (from y=3150)
 http://localhost:3000/clinics
-  WAIVED 44c :1 [1440px] hero ends at 554px of a 900px screen
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.visually-hidden "Skip to content"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Clinics"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Treatments"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Ayurveda centre"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Partnership"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Our heritage"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "FAQ"
+  WAIVED 44c :1 [1440px] hero ends at 517px of a 900px screen
+  WAIVED 49b :1 [320px] link "Gloveda Revive Kozhikode" wraps to 2 lines (a.after:absolute.after:inset-0)
   WAIVED 49b :1 [320px] link "Gloveda Revive Kannur" wraps to 2 lines (a.after:absolute.after:inset-0)
-  NOTE 58 :1 [1440px] 171 words on one screen (from y=1400)
-http://localhost:3000/clinics/kannur
-  WAIVED 44c :1 [1440px] hero runs past the 1440x900 fold (hero ends at 908px)
+  WAIVED 49b :1 [1024px] link "Book a treatment" wraps to 2 lines (a.inline-flex.min-h-11)
+  WAIVED 49b :1 [1024px] link "Gloveda Experience" wraps to 2 lines (a.inline-flex.min-h-11)
+  NOTE 58 :1 [1440px] 186 words on one screen (from y=1900)
+http://localhost:3000/clinics/kozhikode
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.visually-hidden "Skip to content"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Clinics"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Treatments"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Ayurveda centre"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Partnership"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Our heritage"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "FAQ"
+  WAIVED 44c :1 [1440px] hero runs past the 1440x900 fold (hero ends at 1048px)
   WAIVED 49b :1 [320px] link "See the face treatments with pho" wraps to 2 lines (a.justify-self-start.font-semibold)
-  NOTE 58 :1 [1440px] 188 words on one screen (from y=4600)
+  WAIVED 49b :1 [1024px] link "Book a treatment" wraps to 2 lines (a.inline-flex.min-h-11)
+  WAIVED 49b :1 [1024px] link "Gloveda Experience" wraps to 2 lines (a.inline-flex.min-h-11)
+  NOTE 58 :1 [1440px] 194 words on one screen (from y=4700)
   NOTE 58 :1 [1440px] hero carries 5 text blocks before its actions | fix: Headline, one sentence, actions; delete the rest
+http://localhost:3000/contact
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.visually-hidden "Skip to content"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Clinics"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Treatments"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Ayurveda centre"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Partnership"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Our heritage"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "FAQ"
+  WAIVED 44c :1 [1440px] hero ends at 449px of a 900px screen
+  WAIVED 49b :1 [1024px] link "Book a treatment" wraps to 2 lines (a.inline-flex.min-h-11)
+  WAIVED 49b :1 [1024px] link "Gloveda Experience" wraps to 2 lines (a.inline-flex.min-h-11)
+  DISMISSED 77 :1 [1440px] 3 sections, hero and footer included
+  NOTE 58 :1 [1440px] 122 words on one screen (from y=1050)
 http://localhost:3000/treatments
-  WAIVED 44c :1 [1440px] hero ends at 642px of a 900px screen
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.visually-hidden "Skip to content"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Clinics"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Treatments"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Ayurveda centre"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Partnership"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Our heritage"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "FAQ"
+  WAIVED 44c :1 [1440px] hero ends at 605px of a 900px screen
   WAIVED 49b :1 [320px] link "Saffron Glow Facial with Needle-" wraps to 2 lines (a.after:absolute.after:inset-0)
   WAIVED 49b :1 [320px] link "Kamsya Wand Detox & Glow Facial" wraps to 2 lines (a.after:absolute.after:inset-0)
   WAIVED 49b :1 [320px] link "Advanced De-tan Resurfacing Faci" wraps to 2 lines (a.after:absolute.after:inset-0)
@@ -25,7 +88,27 @@ http://localhost:3000/treatments
   WAIVED 49b :1 [768px] link "Anti-Dandruff Scalp Revival" wraps to 2 lines (a.after:absolute.after:inset-0)
   WAIVED 49b :1 [1024px] link "Hairfall Treatment" wraps to 2 lines (a.after:absolute.after:inset-0)
   WAIVED 49b :1 [1024px] link "KeshaVive Hair Root Revival Trea" wraps to 3 lines (a.after:absolute.after:inset-0)
-  NOTE 58 :1 [1440px] 134 words on one screen (from y=900)
+  WAIVED 49b :1 [1024px] link "Book a treatment" wraps to 2 lines (a.inline-flex.min-h-11)
+  WAIVED 49b :1 [1024px] link "Gloveda Experience" wraps to 2 lines (a.inline-flex.min-h-11)
+  NOTE 58 :1 [1440px] 180 words on one screen (from y=850)
+http://localhost:3000/treatments/saffron-glow-facial
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.visually-hidden "Skip to content"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Clinics"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Treatments"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Ayurveda centre"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Partnership"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "Our heritage"
+  FAIL 26a :1 [1440px] focus ring 2.81:1 against what is behind it on a.inline-flex "FAQ"
+  REFLEX 77 :1 [1440px] 1 thin section: section.section (60% wide) | fix: Widen the body to ten of twelve columns and give it mass: a visual 300px tall or more, a set of three across, rows, or a statement (layout.md § 4 and § 5)
+  WAIVED 49b :1 [320px] link "Kamsya Wand Detox & Glow Facial" wraps to 2 lines (a.after:absolute.after:inset-0)
+  WAIVED 49b :1 [320px] link "Advanced De-tan Resurfacing Faci" wraps to 2 lines (a.after:absolute.after:inset-0)
+  WAIVED 49b :1 [1024px] link "Book a treatment" wraps to 2 lines (a.inline-flex.min-h-11)
+  WAIVED 49b :1 [1024px] link "Gloveda Experience" wraps to 2 lines (a.inline-flex.min-h-11)
+  NOTE 58 :1 [1440px] 193 words on one screen (from y=1650)
+src\app\globals.css
+  FAIL 62 :130 .field-select:not(:open)::picker(select) is hidden at rest (opacity: 0) and depends on a script to appear | fix: Visible by default: scope the hidden state under a .js class the script adds, or animate from visible with @starting-style
+  WARN F24 :120 a hairline border under a wide soft shadow on .field-select::picker(select) | fix: Commit to one: a defined edge, or elevation by shadow
 src\app\(site)\design-system\page.tsx
   NOTE 58 :36 hero paragraph runs 14 words | fix: One sentence, twelve words or fewer
-sloplint: 0 FAIL, 0 WARN, 16 WAIVED, 7 NOTE across 43 file(s) and 5 URL(s).
+sloplint: 57 FAIL, 2 REFLEX, 1 WARN, 33 WAIVED, 1 DISMISSED, 9 NOTE across 46 file(s) and 7 URL(s).

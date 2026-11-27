@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -7,10 +8,10 @@ import type { ComponentProps, ReactNode } from "react";
 type ButtonVariant = "primary" | "secondary" | "quiet" | "on-ink" | "on-ink-quiet" | "danger";
 
 const buttonBase =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-card border px-6 text-md font-semibold whitespace-nowrap no-underline cursor-pointer " +
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-pill border px-6 text-md font-semibold whitespace-nowrap no-underline cursor-pointer " +
   "transition-[background-color,border-color,color,transform] duration-[var(--dur-short)] ease-[var(--ease-out)] " +
-  "active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus " +
-  "disabled:cursor-not-allowed disabled:opacity-55 disabled:translate-y-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-55 aria-busy:cursor-progress";
+  "active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus " +
+  "disabled:cursor-not-allowed disabled:opacity-55 disabled:scale-100 aria-disabled:cursor-not-allowed aria-disabled:opacity-55 aria-busy:cursor-progress";
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: "border-ink bg-ink text-paper hover:border-ink-2 hover:bg-ink-2",
@@ -38,16 +39,21 @@ export function Button({
   return <button type={type} className={buttonClass(variant, className)} {...props} />;
 }
 
-/** Text link with a hover underline; never an arrow glued to the label. */
-export function TextLink({ className, ...props }: ComponentProps<typeof Link>) {
+/** "Learn more" style link: no underline at rest, a chevron that nudges on hover. */
+export const moreLinkClass =
+  "group/more inline-flex min-h-11 items-center gap-0.5 font-semibold text-accent decoration-1 underline-offset-4 transition-colors duration-[var(--dur-short)] hover:underline";
+
+/** The chevron that ends a "learn more" link. */
+export function MoreChevron() {
+  return <ChevronRight aria-hidden className="size-4 shrink-0 transition-transform duration-[var(--dur-short)] ease-[var(--ease-out)] group-hover/more:translate-x-0.5" strokeWidth={2.25} />;
+}
+
+export function TextLink({ className, children, ...props }: ComponentProps<typeof Link>) {
   return (
-    <Link
-      className={clsx(
-        "font-semibold text-accent underline decoration-1 underline-offset-4 transition-colors duration-[var(--dur-short)] hover:text-ink",
-        className,
-      )}
-      {...props}
-    />
+    <Link className={clsx(moreLinkClass, className)} {...props}>
+      {children}
+      <MoreChevron />
+    </Link>
   );
 }
 
@@ -134,23 +140,24 @@ export function CheckList({ items, tone = "paper" }: { items: readonly string[];
 
 /* ---------- Breadcrumbs ---------- */
 
-export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[] }) {
+export function Breadcrumbs({ trail, tone = "ink" }: { trail: { name: string; path: string }[]; tone?: "ink" | "paper" }) {
+  const ink = tone === "ink";
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-on-ink-muted">
+    <nav aria-label="Breadcrumb" className={clsx("text-sm", ink ? "text-on-ink-muted" : "text-muted")}>
       <ol className="flex flex-wrap items-center gap-2">
         {trail.map((b, i) => (
           <li key={b.path} className="flex items-center gap-2">
             {i > 0 && (
-              <span aria-hidden className="text-ink-rule">
+              <span aria-hidden className={ink ? "text-ink-rule" : "text-rule"}>
                 /
               </span>
             )}
             {i === trail.length - 1 ? (
-              <span aria-current="page" className="text-on-ink">
+              <span aria-current="page" title={b.name} className={clsx("inline-block max-w-[14rem] truncate py-3 sm:max-w-none", ink ? "text-on-ink" : "text-ink")}>
                 {b.name}
               </span>
             ) : (
-              <Link href={b.path} className="underline-offset-4 hover:text-on-ink hover:underline">
+              <Link href={b.path} className={clsx("inline-flex min-h-11 items-center underline-offset-4 hover:underline", ink ? "hover:text-on-ink" : "hover:text-ink")}>
                 {b.name}
               </Link>
             )}
@@ -163,17 +170,46 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
 
 /* ---------- Form fields: visible label, linked hint and error, reserved helper line ---------- */
 
+/*
+ * 52px fields with a white fill and a 3:1 edge; hover darkens the edge, focus
+ * turns it charcoal and adds a soft teal glow, and the outline still appears
+ * instantly for keyboard users. Errors swap the edge to red and say why below.
+ */
 const fieldBase =
-  "w-full min-h-12 rounded-card border bg-paper px-4 py-3 text-md text-ink placeholder:text-muted " +
-  "transition-[border-color] duration-[var(--dur-micro)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus " +
+  "w-full min-h-13 scroll-mt-28 scroll-mb-28 rounded-field border bg-paper-2 px-4 py-3 text-md text-ink " +
+  "placeholder:text-muted/80 transition-[border-color,box-shadow,background-color] duration-[var(--dur-short)] ease-[var(--ease-out)] " +
+  "focus:border-accent focus:bg-paper focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-accent)_22%,transparent)] focus:outline-none " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus " +
   "disabled:cursor-not-allowed disabled:opacity-55";
+
+const edge = (error?: string) => (error ? "border-error focus:border-error" : "border-muted hover:border-ink");
+
+function Label({ id, label, optional }: { id: string; label: string; optional?: boolean }) {
+  return (
+    <label htmlFor={id} className="text-sm font-medium text-ink">
+      {label}
+      {optional && <span className="font-normal text-muted"> (optional)</span>}
+    </label>
+  );
+}
 
 function Help({ id, hint, error }: { id: string; hint?: string; error?: string }) {
   return (
-    <p id={`${id}-help`} className={clsx("min-h-[1lh] text-sm", error ? "font-semibold text-error" : "text-muted")}>
+    <p id={`${id}-help`} className={clsx("flex min-h-[1lh] items-start gap-1.5 text-sm", error ? "font-semibold text-error" : "text-muted")}>
+      {error && (
+        <svg aria-hidden viewBox="0 0 20 20" className="mt-0.5 size-4 shrink-0" fill="currentColor">
+          <path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-.9 4.5h1.8v5h-1.8v-5Zm0 6.5h1.8v1.8h-1.8V13Z" />
+        </svg>
+      )}
       {error ?? hint ?? ""}
     </p>
   );
+}
+
+/** Strips a trailing "(optional)" from a label so it can be styled separately. */
+function splitOptional(label: string) {
+  const m = label.match(/^(.*?)\s*\(optional\)\s*$/i);
+  return m ? { text: m[1], optional: true } : { text: label, optional: false };
 }
 
 export function Field({
@@ -186,19 +222,18 @@ export function Field({
   ...props
 }: ComponentProps<"input"> & { label: string; name: string; error?: string; hint?: string }) {
   const id = props.id ?? `f-${name}`;
+  const l = splitOptional(label);
   return (
-    <div className={clsx("grid gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm font-semibold text-ink">
-        {label}
-        {required && <span className="text-error"> (required)</span>}
-      </label>
+    <div className={clsx("grid content-start gap-2", className)}>
+      <Label id={id} label={l.text} optional={l.optional} />
       <input
         id={id}
         name={name}
         required={required}
+        aria-required={required || undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={hint || error ? `${id}-help` : undefined}
-        className={clsx(fieldBase, error ? "border-error" : "border-muted hover:border-ink")}
+        className={clsx(fieldBase, edge(error))}
         {...props}
       />
       {(hint || error) && <Help id={id} hint={hint} error={error} />}
@@ -214,18 +249,17 @@ export function TextArea({
   ...props
 }: ComponentProps<"textarea"> & { label: string; name: string; error?: string }) {
   const id = props.id ?? `f-${name}`;
+  const l = splitOptional(label);
   return (
-    <div className={clsx("grid gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm font-semibold text-ink">
-        {label}
-      </label>
+    <div className={clsx("grid content-start gap-2", className)}>
+      <Label id={id} label={l.text} optional={l.optional} />
       <textarea
         id={id}
         name={name}
         rows={4}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-help` : undefined}
-        className={clsx(fieldBase, "resize-y", error ? "border-error" : "border-muted hover:border-ink")}
+        className={clsx(fieldBase, "min-h-32 resize-y leading-relaxed", edge(error))}
         {...props}
       />
       {error && <Help id={id} error={error} />}
@@ -242,14 +276,26 @@ export function Select({
   ...props
 }: ComponentProps<"select"> & { label: string; name: string; error?: string }) {
   const id = props.id ?? `f-${name}`;
+  const l = splitOptional(label);
   return (
-    <div className={clsx("grid gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm font-semibold text-ink">
-        {label}
-      </label>
-      <select id={id} name={name} className={clsx(fieldBase, "border-muted hover:border-ink")} {...props}>
-        {children}
-      </select>
+    <div className={clsx("grid content-start gap-2", className)}>
+      <Label id={id} label={l.text} optional={l.optional} />
+      <div className="relative">
+        <select
+          id={id}
+          name={name}
+          aria-invalid={error ? true : undefined}
+          data-lenis-prevent
+          className={clsx(fieldBase, "field-select cursor-pointer appearance-none pr-12", edge(error))}
+          {...props}
+        >
+          {children}
+        </select>
+        {/* Brand chevron in place of the browser's arrow */}
+        <svg aria-hidden viewBox="0 0 20 20" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-ink-2">
+          <path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </div>
       {error && <Help id={id} error={error} />}
     </div>
   );

@@ -9,7 +9,7 @@ import { useEffect } from "react";
  * Markup opts in with data attributes, so pages stay server components:
  * - `data-hero`        a hero; its `data-hero-item` children enter in sequence
  *                      (an h1's server-rendered `data-word` spans rise one by one)
- *                      and `data-hero-media` unmasks from the bottom.
+ *                      and the photo inside `data-hero-media` eases from 1.06 scale.
  * - `data-reveal`      a group; its direct children rise in with a stagger
  *                      when the group scrolls into view.
  *
@@ -28,26 +28,37 @@ const EASE = "out(4)";
 function runHero(hero: HTMLElement) {
   const items = [...hero.querySelectorAll<HTMLElement>("[data-hero-item]")];
   items.forEach((item, i) => {
-    const delay = 80 + i * 110;
+    const delay = 60 + i * 90;
     const words = item.querySelectorAll<HTMLElement>("[data-word]");
     if (words.length) {
       item.style.opacity = "1";
-      animate(words, { opacity: [0, 1], y: ["0.45em", "0em"], duration: 900, delay: stagger(45, { start: delay }), ease: EASE });
+      animate(words, { opacity: [0, 1], y: ["0.4em", "0em"], duration: 700, delay: stagger(40, { start: delay }), ease: EASE });
     } else {
-      animate(item, { opacity: [0, 1], y: [18, 0], duration: 900, delay, ease: EASE });
+      animate(item, { opacity: [0, 1], y: [16, 0], duration: 700, delay, ease: EASE });
     }
   });
+  // The photo is visible at first paint (it is usually the LCP element); only its scale eases.
+  // Scale the wrapper (it suppresses hydration warnings); never the next/image <img> itself.
   hero.querySelectorAll<HTMLElement>("[data-hero-media]").forEach((media) => {
-    media.style.opacity = "1";
-    animate(media, { clipPath: ["inset(100% 0% 0% 0%)", "inset(0% 0% 0% 0%)"], duration: 1300, delay: 150, ease: "inOut(3)" });
-    const img = media.querySelector("img");
-    if (img) animate(img, { scale: [1.12, 1], duration: 1800, delay: 150, ease: EASE });
+    animate(media, { scale: [1.06, 1], duration: 1400, ease: EASE });
   });
 }
 
+/**
+ * Scroll reveals use the native Web Animations API with `fill: forwards`: it
+ * never writes the `style` attribute, so React hydration is never disturbed.
+ */
 function revealGroup(group: HTMLElement) {
   const children = [...group.children] as HTMLElement[];
-  animate(children, { opacity: [0, 1], y: [28, 0], duration: 850, delay: stagger(80), ease: EASE });
+  children.forEach((el, i) => {
+    el.animate(
+      [
+        { opacity: 0, transform: "translateY(16px)" },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 600, delay: Math.min(i, 5) * 70, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" },
+    );
+  });
 }
 
 export function Motion() {
@@ -90,7 +101,7 @@ export function Motion() {
       // Safety net: never leave a hero blank if an entrance did not reach it.
       clearTimeout(safety);
       safety = window.setTimeout(() => {
-        document.querySelectorAll<HTMLElement>("[data-hero-item], [data-hero-media]").forEach((el) => {
+        document.querySelectorAll<HTMLElement>("[data-hero-item]").forEach((el) => {
           if (!el.style.opacity && getComputedStyle(el).opacity === "0") el.style.opacity = "1";
         });
       }, 3000);

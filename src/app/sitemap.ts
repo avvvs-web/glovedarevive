@@ -15,6 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/faq", 0.7],
     ["/contact", 0.8],
     ["/privacy", 0.2],
+    ["/terms", 0.2],
+    ["/cookies", 0.2],
   ];
   return [
     ...staticPages.map(([path, priority]) => ({ url: u(path), changeFrequency: "monthly" as const, priority })),

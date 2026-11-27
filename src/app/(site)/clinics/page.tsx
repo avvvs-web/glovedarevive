@@ -1,4 +1,4 @@
-import { ClinicCard } from "@/components/cards";
+import { ClinicCard, FeaturedClinicCard } from "@/components/cards";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { FaqRows } from "@/components/sections";
@@ -48,7 +48,7 @@ export default async function ClinicsPage() {
                   <li key={city}>
                     <a
                       href={`#${city.toLowerCase().replace(/\s+/g, "-")}`}
-                      className="inline-flex min-h-11 items-center rounded-pill border border-ink-rule px-5 text-sm text-on-ink transition-colors duration-[var(--dur-short)] hover:border-teal"
+                      className="inline-flex min-h-11 items-center rounded-pill border border-rule bg-paper px-5 text-sm text-ink transition-colors duration-[var(--dur-short)] hover:border-ink"
                     >
                       {city}
                     </a>
@@ -63,18 +63,22 @@ export default async function ClinicsPage() {
       <Section className="!pt-[var(--space-2xl)]">
         {clinics.length === 0 ? (
           <p className="lead text-muted">Our first clinics are opening soon.</p>
+        ) : clinics.length === 1 ? (
+          <FeaturedClinicCard c={clinics[0]} />
         ) : (
           <div className="grid gap-20">
             {groups.map((g) => (
-              <div key={g.state} className="grid gap-16">
+              <div key={g.state} className="grid gap-10">
                 {groups.length > 1 && <h2>{g.state}</h2>}
+                <div className="grid gap-6 md:grid-cols-2">
                 {g.cities.map(({ city, list }) => (
-                  <section key={city} id={city.toLowerCase().replace(/\s+/g, "-")} aria-label={city} className="grid gap-10" data-reveal>
+                  <section key={city} id={city.toLowerCase().replace(/\s+/g, "-")} aria-label={city} className="grid scroll-mt-28 gap-6" data-reveal>
                     {list.map((c) => (
                       <ClinicCard key={c.id} c={c} />
                     ))}
                   </section>
                 ))}
+                </div>
               </div>
             ))}
           </div>

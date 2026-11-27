@@ -24,8 +24,10 @@ export function SmoothScroll() {
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => 1 - Math.pow(1 - t, 4),
-      anchors: { offset: -24, duration: 1.3 },
+      anchors: { offset: -88, duration: 1.3 },
       autoRaf: true,
+      // Let native scrolling work inside dropdown lists, text areas and marked panels.
+      prevent: (node: HTMLElement) => Boolean(node.closest?.("select, textarea, [data-lenis-prevent]")),
     });
     lenisRef.current = lenis;
     return () => {
@@ -40,7 +42,7 @@ export function SmoothScroll() {
     lenis.resize();
     const hash = window.location.hash;
     const target = hash ? document.querySelector<HTMLElement>(hash) : null;
-    if (target) lenis.scrollTo(target, { offset: -24, duration: 1.3 });
+    if (target) lenis.scrollTo(target, { offset: -88, duration: 1.3 });
     else lenis.scrollTo(0, { immediate: true });
   }, [pathname]);
 

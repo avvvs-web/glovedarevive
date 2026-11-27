@@ -87,5 +87,4 @@ Without `DATABASE_URL`, the app runs an embedded Postgres (PGlite) in `.data/pgl
 ## Open items for the business
 
 - Treatment prices, clinic opening hours, a contact email and social profile links are not in the brochure. The site shows "call for today's price" and a dashed "hours to be confirmed" slot until they are added.
-- In the brochure, the Hairfall Treatment description ("a purifying scalp ritual… cleanse away buildup") may be swapped with another treatment's. Please confirm.
 - The privacy policy at `/privacy` is a draft. Have it reviewed against India's DPDP Act before launch.

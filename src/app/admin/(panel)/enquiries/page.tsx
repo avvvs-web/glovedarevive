@@ -5,6 +5,7 @@ import { z } from "zod";
 import { getDb, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { setEnquiryStatus } from "../../actions";
+import { SubmitButton } from "../../submit-button";
 import { AdminSkeleton, PageTitle, StatusPill } from "../../ui";
 
 export const metadata = { title: "Enquiries" };
@@ -17,6 +18,7 @@ async function EnquiryList({ searchParams }: { searchParams: PageProps<"/admin/e
   // Two teams, two queues: clinic staff work bookings, the partnerships team works leads.
   const kind: Kind = sp.kind === "partner" ? "partner" : "booking";
   const clinicFilter = typeof sp.clinic === "string" && z.uuid().safeParse(sp.clinic).success ? sp.clinic : null;
+  const onlyNew = sp.show !== "all";
 
   const db = await getDb();
   const [clinics, newCounts] = await Promise.all([
@@ -31,8 +33,12 @@ async function EnquiryList({ searchParams }: { searchParams: PageProps<"/admin/e
 
   const where =
     kind === "partner"
-      ? eq(schema.enquiries.kind, "partner")
-      : and(ne(schema.enquiries.kind, "partner"), clinicFilter ? eq(schema.enquiries.clinicId, clinicFilter) : undefined);
+      ? and(eq(schema.enquiries.kind, "partner"), onlyNew ? eq(schema.enquiries.status, "new") : undefined)
+      : and(
+          ne(schema.enquiries.kind, "partner"),
+          clinicFilter ? eq(schema.enquiries.clinicId, clinicFilter) : undefined,
+          onlyNew ? eq(schema.enquiries.status, "new") : undefined,
+        );
   const rows = await db
     .select({ e: schema.enquiries, clinic: schema.clinics.name })
     .from(schema.enquiries)
@@ -65,9 +71,26 @@ async function EnquiryList({ searchParams }: { searchParams: PageProps<"/admin/e
             {newOf(t.kind) > 0 && <span className="num rounded-pill bg-teal-100 px-2 text-xs text-ink">{newOf(t.kind)} new</span>}
           </Link>
         ))}
+        <span className="flex items-center gap-1 text-sm">
+          <Link
+            href={`/admin/enquiries?kind=${kind}${clinicFilter ? `&clinic=${clinicFilter}` : ""}`}
+            aria-current={onlyNew ? "page" : undefined}
+            className={`inline-flex min-h-11 items-center rounded-xs px-3 ${onlyNew ? "font-semibold text-ink underline underline-offset-4" : "text-fg-muted hover:text-ink"}`}
+          >
+            New
+          </Link>
+          <Link
+            href={`/admin/enquiries?kind=${kind}&show=all${clinicFilter ? `&clinic=${clinicFilter}` : ""}`}
+            aria-current={!onlyNew ? "page" : undefined}
+            className={`inline-flex min-h-11 items-center rounded-xs px-3 ${!onlyNew ? "font-semibold text-ink underline underline-offset-4" : "text-fg-muted hover:text-ink"}`}
+          >
+            All
+          </Link>
+        </span>
         {kind === "booking" && clinics.length > 1 && (
           <form className="ml-auto flex items-center gap-2" action="/admin/enquiries">
             <input type="hidden" name="kind" value="booking" />
+            {!onlyNew && <input type="hidden" name="show" value="all" />}
             <label htmlFor="clinic-filter" className="text-sm text-fg-muted">
               Clinic
             </label>
@@ -86,7 +109,7 @@ async function EnquiryList({ searchParams }: { searchParams: PageProps<"/admin/e
         )}
       </nav>
       {rows.length === 0 ? (
-        <p className="border border-dashed border-line bg-paper p-8 text-fg-muted">{kind === "partner" ? "No partnership leads yet." : "No booking requests yet."}</p>
+        <p className="border border-dashed border-line bg-paper p-8 text-fg-muted">{onlyNew ? "Nothing new. Switch to All to see handled requests." : kind === "partner" ? "No partnership leads yet." : "No booking requests yet."}</p>
       ) : (
         <ul className="grid gap-3">
           {rows.map(({ e, clinic }) => (
@@ -100,6 +123,14 @@ async function EnquiryList({ searchParams }: { searchParams: PageProps<"/admin/e
                 <p>
                   <a href={`tel:${e.phone.replace(/\s/g, "")}`} className="text-teal-700 hover:underline">
                     {e.phone}
+                  </a>
+                  <a
+                    href={`https://wa.me/${e.phone.replace(/\D/g, "").replace(/^0/, "91")}`}
+                    target="_blank"
+                    rel="noopener"
+                    className="ml-3 text-teal-700 hover:underline"
+                  >
+                    WhatsApp
                   </a>
                   {e.email && <span className="ml-3">{e.email}</span>}
                 </p>
@@ -121,9 +152,7 @@ async function EnquiryList({ searchParams }: { searchParams: PageProps<"/admin/e
                   <option value="contacted">Contacted</option>
                   <option value="closed">Closed</option>
                 </select>
-                <button type="submit" className="rounded-xs border border-ink px-3 py-2 text-sm hover:bg-ink hover:text-paper">
-                  Update
-                </button>
+                <SubmitButton pendingLabel="Saving…" className="rounded-xs border border-ink px-3 py-2 text-sm hover:bg-ink hover:text-paper">Update</SubmitButton>
               </form>
             </li>
           ))}
