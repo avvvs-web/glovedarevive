@@ -18,6 +18,9 @@ export const site = {
   phone: "+91 90744 19074",
   phoneE164: "+919074419074",
   whatsapp: "919074419074",
+  /** Partnership / franchise enquiries (home page partner section) */
+  partnerPhone: "+91 80892 02092",
+  partnerPhoneE164: "+918089202092",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
   sisterBrand: { name: "Gloveda Experience", url: "https://www.glovedaexperience.com" },
   headOffice: {

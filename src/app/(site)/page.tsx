@@ -40,7 +40,7 @@ export default async function PartnershipHome() {
               <Words text="Bring Gloveda Revive to your town" />
             </h1>
             <p className="lead text-on-ink" data-hero-item suppressHydrationWarning>
-              A 105-year-old Ayurveda house, with formulations, protocols and training ready.
+              A 105-year-old Ayurvedic legacy, equipped with formulations, protocols and training.
             </p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4" data-hero-item suppressHydrationWarning>
               <ButtonLink href="#partner" variant="on-ink">
@@ -202,8 +202,8 @@ export default async function PartnershipHome() {
             <dl className="grid gap-1 border-t border-rule pt-4">
               <dt className="text-sm text-muted">Prefer to talk? Call or WhatsApp</dt>
               <dd>
-                <a href={`tel:${site.phoneE164}`} className="font-display text-section text-ink transition-colors hover:text-accent">
-                  {site.phone}
+                <a href={`tel:${site.partnerPhoneE164}`} className="font-display text-section text-ink transition-colors hover:text-accent">
+                  {site.partnerPhone}
                 </a>
               </dd>
             </dl>

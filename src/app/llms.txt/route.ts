@@ -26,7 +26,7 @@ ${partner.lead}
 ${partner.pathways.map((p) => `- ${p.title}: ${p.text}`).join("\n")}
 Partners receive:
 ${partner.benefits.map((b) => `- ${b.title}: ${b.text}`).join("\n")}
-Enquire: ${u("/#partner")} or call ${site.phone}
+Enquire: ${u("/#partner")} or call ${site.partnerPhone}
 
 ## Clinics
 ${clinics
