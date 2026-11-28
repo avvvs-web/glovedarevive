@@ -21,7 +21,7 @@ export default function TreatmentsPage() {
     <>
       <JsonLd data={itemListLd("Gloveda Revive treatments", treatments.map((t) => ({ name: t.name, path: `/treatments/${t.slug}` })))} />
       <PageHero
-        title={`${treatments.length} treatments, one doctor's assessment first`}
+        title="Ayurvedic facials, hair and scalp treatments"
         lead="Physician-formulated protocols with authentic Kerala ingredients, for face, hair, eyes and feet."
         trail={[{ name: "Treatments", path: "/treatments" }]}
       >
