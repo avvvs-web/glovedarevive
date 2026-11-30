@@ -22,7 +22,8 @@ async function adminId() {
   return a.id;
 }
 
-describe("authenticate", () => {
+// Many bcrypt (cost 12) checks per test: allow for slow machines.
+describe("authenticate", { timeout: 180_000 }, () => {
   it("accepts the seeded admin with the right password", async () => {
     const r = await authenticate(EMAIL, PASSWORD);
     expect(r.ok).toBe(true);

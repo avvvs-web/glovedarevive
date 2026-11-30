@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { keepValuesOnSubmit } from "@/lib/form";
 import { useActionState, useEffect, useRef } from "react";
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
@@ -76,6 +77,7 @@ export function EnquiryForm({
         label={kind === "partner" ? "Tell us about your location" : "Anything we should know? (optional)"}
         name="message"
         error={err.message}
+        hint={kind === "partner" ? undefined : "Please don't include medical details. The doctor will ask about your health at the visit."}
       />
       {state.status === "error" && (
         <p role="alert" className="text-sm font-medium text-danger">
@@ -86,7 +88,13 @@ export function EnquiryForm({
         <Button type="submit" disabled={pending} aria-busy={pending || undefined} className="w-full rounded-pill! sm:w-auto sm:px-10">
           {pending ? "Sending…" : kind === "partner" ? "Send partner enquiry" : "Request a call back"}
         </Button>
-        <p className="text-xs text-fg-muted">We only use your details to reply to this request.</p>
+        <p className="text-xs text-fg-muted">
+          We only use your details to reply to this request. See our{" "}
+          <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">
+            privacy policy
+          </Link>
+          .
+        </p>
       </div>
     </form>
   );

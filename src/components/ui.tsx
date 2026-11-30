@@ -245,9 +245,10 @@ export function TextArea({
   label,
   name,
   error,
+  hint,
   className,
   ...props
-}: ComponentProps<"textarea"> & { label: string; name: string; error?: string }) {
+}: ComponentProps<"textarea"> & { label: string; name: string; error?: string; hint?: string }) {
   const id = props.id ?? `f-${name}`;
   const l = splitOptional(label);
   return (
@@ -258,11 +259,11 @@ export function TextArea({
         name={name}
         rows={4}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-help` : undefined}
+        aria-describedby={hint || error ? `${id}-help` : undefined}
         className={clsx(fieldBase, "min-h-32 resize-y leading-relaxed", edge(error))}
         {...props}
       />
-      {error && <Help id={id} error={error} />}
+      {(hint || error) && <Help id={id} hint={hint} error={error} />}
     </div>
   );
 }

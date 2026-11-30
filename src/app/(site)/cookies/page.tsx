@@ -57,7 +57,8 @@ export default function CookiesPage() {
           <h2>Analytics without cookies</h2>
           <p>
             We count page visits and measure loading speed with Vercel Web Analytics and Speed Insights. They do not set cookies, and we use
-            the results only as totals, such as how many people opened a page.
+            the results only as totals, such as how many people opened a page and which countries
+            visits came from.
           </p>
 
           <h2>Other websites</h2>

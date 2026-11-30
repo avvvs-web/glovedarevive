@@ -5,7 +5,9 @@ import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb, schema } from "@/db";
 import { audit, authenticate, clearSessionCookie, currentAdminId, requireAdmin, revokeSessions, setSessionCookie } from "@/lib/auth";
+import { z } from "zod";
 import { CLINICS_TAG, clinicTag } from "@/lib/clinics";
+import { deleteEnquiry } from "@/lib/enquiries";
 import { clinicInput, loginInput, WEEKDAYS } from "@/lib/validation";
 
 /* ---------------- Auth ---------------- */
@@ -178,4 +180,16 @@ export async function setEnquiryStatus(formData: FormData) {
   await db.update(schema.enquiries).set({ status }).where(eq(schema.enquiries.id, id));
   await audit(admin.id, `enquiry:${status}`, "enquiry", id);
   refresh();
+}
+
+/** Permanently delete one enquiry, e.g. for an erasure request. Audited. */
+export async function removeEnquiry(formData: FormData) {
+  const admin = await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const back = String(formData.get("back") ?? "/admin/enquiries");
+  if (!z.uuid().safeParse(id).success) redirect("/admin/enquiries");
+  const deleted = await deleteEnquiry(admin.id, id);
+  // Only redirect within the enquiries page.
+  const target = back.startsWith("/admin/enquiries") ? back : "/admin/enquiries";
+  redirect(`${target}${target.includes("?") ? "&" : "?"}${deleted ? "deleted=1" : "missing=1"}`);
 }
