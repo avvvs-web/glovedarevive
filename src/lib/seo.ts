@@ -3,6 +3,22 @@ import { site } from "@/content/site";
 import { treatments, type Treatment } from "@/content/treatments";
 import { formatAddress, type PublicClinic } from "@/lib/clinics";
 
+/**
+ * Shortens text for a meta description without cutting a word in half: it ends at the last full sentence
+ * that fits, or failing that at the last whole word, followed by an ellipsis.
+ */
+export function clip(text: string, max: number): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const head = t.slice(0, max);
+  const sentence = head.match(/^.*[.!?](?=\s|$)/);
+  if (sentence && sentence[0].length >= max * 0.6) return sentence[0];
+  return `${head.slice(0, max - 1).replace(/[\s,;:–—-]+\S*$/, "")}…`;
+}
+
+/** The share card drawn by app/opengraph-image.tsx. A page that sets openGraph replaces the layout's, so it is listed again here. */
+const defaultImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name}: ${site.tagline}` };
+
 export const absoluteUrl = (path = "/") => `${site.url}${path === "/" ? "" : path}`;
 
 /** Per-page metadata with canonical URL, Open Graph and Twitter cards. */
@@ -19,20 +35,22 @@ export function pageMetadata({
   image?: string;
   noindex?: boolean;
 }): Metadata {
+  const short = clip(description, 155);
+  const share = clip(description, 200);
   return {
     title,
-    description,
+    description: short,
     alternates: { canonical: path },
     openGraph: {
       type: "website",
       url: path,
       title,
-      description,
+      description: share,
       siteName: site.name,
       locale: "en_IN",
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: [image ? { url: image } : defaultImage],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description: share, images: [image ?? defaultImage.url] },
     robots: noindex ? { index: false, follow: false } : undefined,
   };
 }

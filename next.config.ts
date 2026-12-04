@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
       { source: "/partner", destination: "/#partner", permanent: true },
       // The speciality clinics run at AVVVS Ayur Speciality Clinic, Kozhikode, which has its own site.
       { source: "/ayurveda-centre", destination: "https://clinic.avvvs.com", permanent: true },
+      // The Vercel address serves the same site; send it to the brand domain so search engines index one copy.
+      { source: "/:path*", has: [{ type: "host", value: "glovedarevive.vercel.app" }], destination: "https://revive.gloveda.co/:path*", permanent: true },
     ];
   },
   async headers() {

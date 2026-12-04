@@ -15,7 +15,7 @@ export const site = {
   tagline: "Ayurvedic skin & hair care for everyday life",
   description:
     "Gloveda Revive is an Ayur-Medi cosmetic clinic franchise from the house of Arya Vaidya Vilasini Vaidya Sala (est. 1921), first established at AVVVS Ayur Speciality Clinic, Kozhikode. Doctor-led Ayurvedic facials and hair and scalp therapies that combine traditional formulations with modern skin and hair care technologies, at everyday prices.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.glovedarevive.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://revive.gloveda.co").replace(/\/$/, ""),
   founded: 1921,
   yearsOfLegacy: "105+",
   phone: "+91 90744 19074",
@@ -25,7 +25,13 @@ export const site = {
   partnerPhone: "+91 80892 02092",
   partnerPhoneE164: "+918089202092",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
-  sisterBrand: { name: "Gloveda Experience", url: "https://www.glovedaexperience.com" },
+  sisterBrand: { name: "Gloveda Experience", url: "https://experience.gloveda.co" },
+  /** The rest of the Gloveda family, linked from the footer so the sites read as one family. */
+  family: [
+    { name: "Gloveda", url: "https://gloveda.co" },
+    { name: "Gloveda Herbals", url: "https://herbals.gloveda.co" },
+    { name: "Gloveda Experience", url: "https://experience.gloveda.co" },
+  ],
   headOffice: {
     name: "Arya Vaidya Vilasini Vaidya Sala",
     street: "Kaloor Central, Annie Hall Road",

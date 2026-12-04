@@ -16,11 +16,11 @@ export default async function OpengraphImage() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: brandColors.ink, padding: 72, alignItems: "center", gap: 72 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo} width={524} height={336} alt="" />
-        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+        <img src={logo} width={420} height={269} alt="" />
+        <div style={{ display: "flex", flexDirection: "column", gap: 28, width: 520 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={tagline} width={500} height={22} alt="" />
-          <div style={{ display: "flex", color: brandColors.teal, fontSize: 30, marginTop: 24 }}>
+          <div style={{ display: "flex", color: brandColors.teal, fontSize: 30, lineHeight: 1.3, marginTop: 24 }}>
             Doctor-led Ayurvedic skin and hair care, since 1921
           </div>
         </div>

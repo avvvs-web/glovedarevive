@@ -47,6 +47,17 @@ export async function SiteFooter() {
           <p className="max-w-[36ch] text-sm text-on-ink-muted">
             An Ayur-Medi cosmetic clinic franchise from the house of {site.legalParent}, practising Ayurveda in Kozhikode since {site.founded}.
           </p>
+          <p className="text-sm text-on-ink-muted">
+            Part of the Gloveda family:{" "}
+            {site.family.map((f, i) => (
+              <span key={f.url}>
+                {i ? " · " : ""}
+                <a href={f.url} className="underline-offset-4 transition-colors hover:text-on-ink hover:underline">
+                  {f.name}
+                </a>
+              </span>
+            ))}
+          </p>
           <div className="flex items-center gap-4">
             <HeritageSeal className="w-14 text-on-ink" />
             <IsoBadge className="size-16 text-on-ink" />
