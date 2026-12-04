@@ -14,6 +14,12 @@ const surfaces: Record<Surface, { card: string; icon: string; title: string; tex
 
 const columns = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" } as const;
 
+/** 2 items in two columns, 3, 5 or 6 in three, everything else in four. */
+function fit(n: number): keyof typeof columns {
+  if (n <= 2) return 2;
+  return n === 3 || n === 5 || n === 6 ? 3 : 4;
+}
+
 /**
  * A grid of rounded feature cards: optional icon or label, a title and a line.
  * Replaces the hairline row lists so every set of points on the site reads the same way.
@@ -22,13 +28,14 @@ export function FeatureGrid({
   items,
   icons,
   surface = "tinted",
-  cols = 4,
+  cols,
   ordered = false,
   className,
 }: {
   items: readonly { title: string; text: string; label?: string }[];
   icons?: readonly LucideIcon[];
   surface?: Surface;
+  /** Columns at full width. Defaults to what fills the rows evenly for the number of items. */
   cols?: keyof typeof columns;
   /** A sequence (like a timeline): renders an <ol> */
   ordered?: boolean;
@@ -37,7 +44,7 @@ export function FeatureGrid({
   const s = surfaces[surface];
   const List = ordered ? "ol" : "ul";
   return (
-    <List className={clsx("grid gap-4", columns[cols], className)} data-reveal>
+    <List className={clsx("grid gap-4", columns[cols ?? fit(items.length)], className)} data-reveal>
       {items.map((item, i) => {
         const Icon = icons?.[i];
         return (

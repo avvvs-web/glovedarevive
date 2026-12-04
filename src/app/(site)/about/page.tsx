@@ -5,13 +5,13 @@ import { featureIcons, pillarIcons, reasonIcons } from "@/components/icon-sets";
 import { PageHero } from "@/components/page-hero";
 import { VisitSection } from "@/components/sections";
 import { CheckList, Section, SectionHead } from "@/components/ui";
-import { heritage, pillars, promise, reasons, site, story } from "@/content/site";
+import { heritage, pillars, promise, reasons, story } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Our Heritage: 105 Years of Kerala Ayurveda",
   description:
-    "Gloveda Revive comes from Arya Vaidya Vilasini Vaidya Sala, Kozhikode, an Ayurvedic practice founded in 1921. Learn how a century of Ayurveda became an everyday skin and hair clinic.",
+    "Gloveda Revive comes from Arya Vaidya Vilasini Vaidya Sala, Kozhikode, founded in 1921. See how a century of Ayurveda became an everyday skin and hair clinic.",
   path: "/about",
 });
 
@@ -96,10 +96,6 @@ export default function AboutPage() {
             <p className="lead text-on-ink-muted">{promise.text}</p>
           </div>
           <FeatureGrid items={pillars} icons={pillarIcons} surface="ink" />
-          <p className="max-w-[60ch] text-on-ink-muted">
-            {site.sisterBrand.name} brings our Ayurvedic cosmetology to luxury resorts. {site.name} brings the same doctors, formulations and
-            protocols to everyday clinics.
-          </p>
         </div>
       </Section>
       <VisitSection />

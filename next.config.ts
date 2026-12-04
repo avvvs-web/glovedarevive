@@ -60,7 +60,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // The partnership page became the home page (B2B first; clinics are a sub-section).
-    return [{ source: "/partner", destination: "/#partner", permanent: true }];
+    return [
+      { source: "/partner", destination: "/#partner", permanent: true },
+      // The speciality clinics run at AVVVS Ayur Speciality Clinic, Kozhikode, which has its own site.
+      { source: "/ayurveda-centre", destination: "https://clinic.avvvs.com", permanent: true },
+    ];
   },
   async headers() {
     return [

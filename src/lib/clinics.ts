@@ -46,12 +46,22 @@ export const kindLabel: Record<PublicClinic["kind"], string> = {
 };
 
 /** "Monday, Tuesday: 9:30 am to 7:00 pm" rows for display and FAQ answers. */
+const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+/** "Monday to Friday" for a run of three or more days in a row, otherwise a list. */
+export function formatDays(days: string[]) {
+  if (days.length === 7) return "Every day";
+  const idx = days.map((d) => WEEK.indexOf(d)).sort((a, b) => a - b);
+  const run = idx.length >= 3 && !idx.includes(-1) && idx.every((n, i) => i === 0 || n === idx[i - 1] + 1);
+  return run ? `${WEEK[idx[0]]} to ${WEEK[idx[idx.length - 1]]}` : days.join(", ");
+}
+
 export function formatHours(rows: { days: string[]; opens: string; closes: string }[]) {
   const fmt = (t: string) => {
     const [h, m] = t.split(":").map(Number);
     return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
   };
-  return rows.map((r) => ({ days: r.days.length === 7 ? "Every day" : r.days.join(", "), time: `${fmt(r.opens)} to ${fmt(r.closes)}` }));
+  return rows.map((r) => ({ days: formatDays(r.days), time: `${fmt(r.opens)} to ${fmt(r.closes)}` }));
 }
 
 /** Digits-only WhatsApp number for wa.me links, falling back to the brand line. */

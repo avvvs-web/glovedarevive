@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/clinics/[slug]">)
   if (!c) return {};
   return pageMetadata({
     title: `Ayurvedic Skin & Hair Clinic in ${c.city}`,
-    description: `${c.name}: doctor-led Ayurvedic facials, hair fall and scalp treatments at ${formatAddress(c)}. Call ${c.phone} to book.`,
+    description: `${c.name}: doctor-led Ayurvedic facials, hair fall and scalp treatments, eye, hand and feet relaxation therapies at ${formatAddress(c)}. Call ${c.phone} to book.`,
     path: `/clinics/${c.slug}`,
     image: c.imageUrl ?? undefined,
   });
@@ -186,7 +186,7 @@ async function ClinicContent({ params }: Pick<PageProps<"/clinics/[slug]">, "par
               Made in Kozhikode
             </h2>
             <p className="text-muted">
-              Every formulation comes from the AVVVS manufacturing unit in Kozhikode, which has made Ayurvedic medicines for over a century.
+              Every formulation comes from the AVVVS GMP-certified manufacturing unit in Kozhikode, which has been making Ayurvedic medicines for over a century.
             </p>
             <div>
               <ButtonLink href="#book" variant="secondary">
@@ -200,8 +200,11 @@ async function ClinicContent({ params }: Pick<PageProps<"/clinics/[slug]">, "par
       {/* Speciality clinics: Rows */}
       <Section tone="paper-2" aria-labelledby="speciality-title">
         <div className="grid gap-10">
-          <SectionHead id="speciality-title" title="Ayurveda beyond the face" lead="Speciality clinics run by our physicians." />
+          <SectionHead id="speciality-title" title="Ayurveda beyond the face" lead="Speciality clinics run by our physicians at AVVVS Ayur Speciality Clinic, Kozhikode." />
           <SpecialityBento />
+          <div>
+            <TextLink href={site.specialityClinicUrl}>Visit AVVVS Ayur Speciality Clinic</TextLink>
+          </div>
         </div>
       </Section>
 
@@ -209,9 +212,9 @@ async function ClinicContent({ params }: Pick<PageProps<"/clinics/[slug]">, "par
       <Section aria-labelledby="heritage-title">
         <div className="grid gap-8 lg:ml-[calc((100%+var(--gap-columns))/6)]">
           <h2 id="heritage-title" className="max-w-[24ch] text-display-s text-ink">
-            Arya Vaidya Vilasini Vaidya Sala has treated Kerala since 1921. Revive brings its medicines to {c.city}.
+            Arya Vaidya Vilasini Vaidya Sala has treated Kerala since 1921. Revive brings its medicines and expertise to {c.city}.
           </h2>
-          <TextLink href="/about">Read the story of the Vaidya Sala</TextLink>
+          <TextLink href={site.parentUrl}>Read the story of the Vaidya Sala</TextLink>
         </div>
       </Section>
 

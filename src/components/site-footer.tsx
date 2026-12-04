@@ -14,7 +14,6 @@ const groups = [
     links: [
       { href: "/clinics", label: "Book a treatment" },
       { href: "/treatments", label: "Treatments" },
-      { href: "/ayurveda-centre", label: "Ayurveda centre" },
       { href: "/faq", label: "FAQ" },
       { href: "/contact", label: "Contact" },
     ],

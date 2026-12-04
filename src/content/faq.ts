@@ -11,40 +11,28 @@ export const faqs: { q: string; a: string }[] = [
     a: `Gloveda Revive is an Ayur-Medi cosmetic clinic franchise from ${site.legalParent}, an Ayurvedic practice in Kozhikode, Kerala, founded in 1921. It was first established at AVVVS Ayur Speciality Clinic, Kozhikode, and combines traditional Ayurvedic formulations with modern skin and hair care technologies at everyday prices.`,
   },
   {
-    q: "How is Gloveda Revive different from Gloveda Experience?",
-    a: "Both brands use the same Ayurvedic heritage and formulations. Gloveda Experience runs luxury treatment centres inside premium resorts. Gloveda Revive is a neighbourhood clinic with accessible pricing, built for regular visits.",
-  },
-  {
     q: "Where is Gloveda Revive located?",
     a: "Gloveda Revive was first established at AVVVS Ayur Speciality Clinic, 3rd floor, Kaloor Central, Annie Hall Road, opposite Kozhikode Railway Station, Kozhikode 673002. There is also a clinic at Uthamam Building, 2nd floor, South Bazar, Kannur 670002. New locations are listed on the Clinics page as they open.",
   },
   {
     q: "How do I book an appointment?",
-    a: `Call or WhatsApp ${site.phone}, or send the booking form on this website and the clinic will call you back to confirm a time.`,
+    a: `Call or WhatsApp +91 99469 29448 for the Kozhikode branch and ${site.phone} for the Kannur branch, or send the booking form on this website and the clinic will call you back to confirm a time.`,
   },
   {
     q: "Are Gloveda Revive treatments natural?",
-    a: "Yes. Treatments use 100% natural Ayurvedic formulations made in the AVVVS manufacturing unit, which has over 100 years of experience. They are gentle, non-invasive and free from harsh chemicals.",
+    a: "Yes. Gloveda Revive treatments use 100% natural Ayurvedic formulations made in the AVVVS manufacturing unit, backed by over 105 years of Ayurvedic expertise. They are gentle, non-invasive and free from harsh chemicals.",
   },
   {
     q: "Who performs the treatments?",
-    a: "Treatments are doctor-led. An Ayurvedic doctor assesses your skin or scalp and your constitution, then trained therapists carry out the treatment under supervision.",
+    a: "An Ayurvedic doctor takes your history, assesses your skin, scalp and general health, and recommends the treatment that suits your needs. The doctor carries out the procedures, with trained therapists assisting when needed.",
   },
   {
     q: "When will I see results?",
-    a: "Many clients notice a difference after the first session. Concerns such as acne, hair fall or pigmentation usually need a short course, which your doctor will plan with you.",
-  },
-  {
-    q: "How much do treatments cost?",
-    a: "Gloveda Revive is priced for regular care rather than one-off luxury visits. Prices vary by treatment and clinic, so call or WhatsApp the clinic for the current price list.",
-  },
-  {
-    q: "What is a Prakriti-based treatment?",
-    a: "Prakriti is your Ayurvedic body constitution, described as Vata, Pitta or Kapha. We consider your Prakriti and skin type when recommending a treatment so it suits you and the results last.",
+    a: "Many clients notice a difference after the first session. Concerns like acne, hair fall and pigmentation usually need a longer, consistent course, planned by your doctor around your lifestyle, habits and health needs.",
   },
   {
     q: "Which treatment is best for acne-prone skin?",
-    a: "The Gloveda Acne Clear Facial with Ayur-Medi Infusion is made for acne-prone skin. It uses gentle medi-suction and an Ayurvedic infusion to unclog pores and calm inflammation.",
+    a: "The Gloveda Acne Clear Facial with Ayur-Medi Infusion is made for acne-prone skin. It uses gentle medi-suction and an Ayurvedic infusion to unclog pores and calm inflammation. Please note that the right acne treatment depends on the type of acne, its underlying causes and your daily habits, so the treatment is planned to suit your skin's needs.",
   },
   {
     q: "Do you treat hair fall and thinning hair?",
@@ -52,31 +40,27 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Does Gloveda Revive offer Panchakarma and other Ayurvedic treatments?",
-    a: "Yes. Alongside cosmetic care, the Ayurvedic centre runs speciality clinics for headache, pain management, women's health, skin and hair care, obesity management and Panchakarma therapies.",
+    a: "Gloveda Revive is usually set up as an Ayur-Medi cosmetic clinic within hospitals and premium resorts. As a standalone clinic, Panchakarma and other treatments and facilities can be added after further discussion. Our Kannur centre is an example: it was built with an Ayur-Medi cosmetic clinic as well as a treatment centre for Panchakarma.",
   },
   {
     q: "Can I open a Gloveda Revive centre?",
-    a: "Yes. Gloveda Revive partners with clinic owners, salons, spas and wellness centres. Send the partnership form on the home page and our team will contact you.",
+    a: "Yes. Clinic owners, resorts, wellness centres, hospitals and treatment centres can all partner with us. You can run a full Revive clinic, add a Revive treatment room, or add an Ayurvedic skin and hair clinic within your hospital or centre.",
   },
 ];
 
-/** Questions partners (clinic owners, salons, spas) ask. Shown on the partnership home page. */
+/** Questions partners (clinic owners, resorts, hospitals) ask. Shown on the partnership home page. */
 export const partnerFaqs: { q: string; a: string }[] = [
   {
     q: "Who can become a Gloveda Revive partner?",
-    a: "Clinic owners who want to run a full Gloveda Revive clinic, salons and spas adding a Revive treatment room, Ayurveda and wellness centres, and hospitals or polyclinics offering Ayurvedic skin and hair care.",
+    a: "Clinic owners, resorts, wellness centres, hospitals and treatment centres can all partner with us. You can run a full Revive clinic, add a Revive treatment room, or add an Ayurvedic skin and hair clinic within your hospital or centre.",
   },
   {
     q: "What does a Gloveda Revive partner receive?",
-    a: "Proprietary Ayurvedic formulations from the AVVVS manufacturing unit, SOPs with doctor-supported protocols, staff training and operations support, the Gloveda brand, and retail products for clients' home care.",
+    a: "Partners receive proprietary Ayurvedic formulations, SOPs with doctor-guided protocols, team training and operations support, and Gloveda, our Ayurvedic skin and hair care brand, with products available for retail sale.",
   },
   {
     q: "How much does a Gloveda Revive partnership cost?",
     a: "It depends on the format (a full clinic or a treatment room) and your location. After a first conversation, our team shares the partnership model, costs and timelines for your site.",
-  },
-  {
-    q: "How is Gloveda Revive different from Gloveda Experience?",
-    a: "Both brands use the same Ayurvedic heritage and formulations. Gloveda Experience runs luxury treatment centres inside premium resorts. Gloveda Revive is a neighbourhood clinic with accessible pricing, built for regular visits.",
   },
   {
     q: "How do I start a partnership?",

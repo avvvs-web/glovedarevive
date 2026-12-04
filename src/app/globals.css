@@ -15,7 +15,7 @@
 /* Hallmark · waive 59 · the 24px gap is the "Here for a treatment?" band under the home hero · a slim client-door band, not a section, so it sits tight to the hero by design */
 /* Hallmark · waive 29 · frosted glass on the header and the clinic booking bar · owner's request for an Apple-like finish; the glass is ink at 90%, so text on it stays above 4.5:1 (axe pass) */
 /* Hallmark · waive 72 · the measured box is the rounded FAQ list on /faq and the clinic pages, and the text past its edge is the answer inside a closed question · closed answers keep their layout at zero height so they can slide open; nothing is visible past the edge */
-/* Hallmark · waive 78 · the 25px h2s on /faq, /ayurveda-centre, /terms, /privacy and /cookies are item headings: questions, speciality clinics and policy clauses · those pages hold one list each with no section heads, and the items stay h2 so the heading order runs h1 then h2 */
+/* Hallmark · waive 78 · the 25px h2s on /faq, /terms, /privacy and /cookies are item headings: questions and policy clauses · those pages hold one list each with no section heads, and the items stay h2 so the heading order runs h1 then h2 */
 /* Hallmark · dismissed 54 · FaqRows renders its own h2 (SectionHead) inside the clinic page section */
 @import "tailwindcss";
 @import "./tokens.css";

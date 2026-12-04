@@ -39,13 +39,7 @@ async function TreatmentContent({ params }: Pick<PageProps<"/treatments/[slug]">
       q: `Who is the ${name} for?`,
       a: `It is designed for people concerned about ${t.concerns.join(", ").toLowerCase()}. Your Gloveda Revive doctor will confirm it suits your skin or scalp before you start.`,
     },
-    {
-      q: `How much does the ${name} cost?`,
-      a: t.priceFrom
-        ? `The ${name} starts from ₹${t.priceFrom.toLocaleString("en-IN")} at Gloveda Revive. Course packages are available.`
-        : `Gloveda Revive keeps prices accessible for regular care. Call or WhatsApp ${site.phone} for today's price.`,
-    },
-    { q: `Is the ${name} natural?`, a: "Yes. It uses 100% natural Ayurvedic formulations made in our own 100+ year-old manufacturing unit, applied under a doctor's supervision." },
+    { q: `Is the ${name} natural?`, a: "Yes. It uses 100% natural Ayurvedic formulations made in our own manufacturing unit, which is over 100 years old. The treatment is applied under a doctor's supervision, with the help of modern technology." },
   ];
 
   return (

@@ -18,10 +18,10 @@ export async function GET() {
 - Category: ${site.category}
 - Parent: ${site.legalParent} (${site.parentShort}), founded ${site.founded} in Kozhikode, Kerala, India
 - Sister brand: ${site.sisterBrand.name} (luxury resort treatment centres) ${site.sisterBrand.url}
-- Positioning: the same doctor-led Ayurvedic cosmetology as Gloveda Experience, at everyday prices
+- Website of the Vaidya Sala: ${site.parentUrl}
 - Bookings: phone or WhatsApp ${site.phone}, or ${u("/contact")}
 
-## Partnership (for clinic owners, salons, spas and wellness centres)
+## Partnership (for clinic owners, resorts, hospitals, treatment centres and wellness centres)
 ${partner.lead}
 ${partner.pathways.map((p) => `- ${p.title}: ${p.text}`).join("\n")}
 Partners receive:
@@ -45,6 +45,7 @@ ${Object.entries(categories)
   .join("\n\n")}
 
 ## Speciality Ayurveda clinics
+Run by AVVVS physicians at AVVVS Ayur Speciality Clinic, Kozhikode: ${site.specialityClinicUrl}
 ${specialityClinics.map((s) => `- ${s.name}: ${s.text}`).join("\n")}
 
 ## Frequently asked questions
@@ -53,7 +54,6 @@ ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 ## Pages
 - [Treatments](${u("/treatments")})
 - [Clinics](${u("/clinics")})
-- [Ayurveda centre](${u("/ayurveda-centre")})
 - [Our heritage](${u("/about")})
 - [FAQ](${u("/faq")})
 - [Partner with us](${u("/#partner")})

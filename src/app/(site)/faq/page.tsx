@@ -8,7 +8,7 @@ import { faqLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Frequently Asked Questions",
   description:
-    "Answers about Gloveda Revive: treatments, prices, booking, results, Ayurvedic formulations, Panchakarma and how Revive differs from Gloveda Experience.",
+    "Answers about Gloveda Revive: treatments, booking, results, who carries out the treatments, Ayurvedic formulations and Panchakarma.",
   path: "/faq",
 });
 

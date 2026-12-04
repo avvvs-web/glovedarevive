@@ -37,7 +37,7 @@ export default async function ClinicsPage() {
       <JsonLd data={[itemListLd("Gloveda Revive clinics", clinics.map((c) => ({ name: c.name, path: `/clinics/${c.slug}` }))), faqLd(clientFaqs)]} />
       <PageHero
         title="Choose your Revive clinic"
-        lead={`${clinics.length === 1 ? `Our first clinic is in ${clinics[0].city}.` : `${clinics.length} clinics in ${cityCount} towns.`} Every clinic has the same doctor-led menu and our own formulations.`}
+        lead={`${clinics.length === 1 ? `Our first clinic is in ${clinics[0].city}.` : `${clinics.length} clinics in ${cityCount} towns.`} Every clinic has the same doctor-led protocols and our own formulations.`}
         trail={[{ name: "Clinics", path: "/clinics" }]}
       >
         {groups.length > 0 && (

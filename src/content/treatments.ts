@@ -19,24 +19,37 @@ export type Treatment = {
   priceFrom?: number;
 };
 
-export const categories: Record<TreatmentCategory, { label: string; title: string; intro: string; image: { src: string; alt: string } }> = {
+export const categories: Record<TreatmentCategory, {
+  label: string;
+  title: string;
+  intro: string;
+  /** Shorter title and line for the partnership home page. */
+  pitch: { title: string; intro: string };
+  image: { src: string; alt: string };
+}> = {
   face: {
     image: { src: "/images/saffron-mask-application.jpg", alt: "A saffron Ayurvedic mask brushed onto a client's face" },
     label: "Face",
     title: "Signature Ayur-Medi facials",
     intro: "Doctor-led facials that pair Ayurvedic formulations with modern skin technology.",
+    pitch: { title: "Signature Ayur-Medi facial treatments", intro: "Combining Ayurvedic formulations with modern skin technology." },
   },
   hair: {
     image: { src: "/images/scalp-serum-treatment.jpg", alt: "A doctor applying an Ayurvedic serum to a client's scalp" },
     label: "Hair & scalp",
     title: "Hair care therapies",
     intro: "Scalp-first Ayurvedic treatments for hair fall, dandruff and thinning.",
+    pitch: {
+      title: "Hair and scalp therapies",
+      intro: "Combining Ayurvedic formulations with modern scalp technology for hair fall, dandruff and thinning.",
+    },
   },
   "eyes-feet": {
     image: { src: "/images/rose-petal-foot-ritual.jpg", alt: "Feet resting in a rose-petal foot ritual" },
-    label: "Eyes & feet",
+    label: "Eyes, hands & feet",
     title: "Revive rituals",
-    intro: "Short, restorative treatments for tired eyes and feet.",
+    intro: "Short, restorative treatments for tired eyes, hands and feet.",
+    pitch: { title: "Revive treatments", intro: "Quick, restorative treatments for tired eyes, hands and feet." },
   },
 };
 
@@ -183,6 +196,18 @@ export const treatments: Treatment[] = [
     concerns: ["Tired eyes", "Puffiness", "Dark circles"],
     involves: ["Gentle cleanse", "Ayurvedic eye care", "Cooling finish"],
     image: img.led,
+  },
+  {
+    // DRAFT: the content doc names Hand Revive but gives no description. Confirm with the clinic.
+    slug: "hand-revive",
+    name: "Gloveda Hand Revive",
+    category: "eyes-feet",
+    summary: "Relaxing hand care that soothes tired hands and leaves them soft and refreshed.",
+    description:
+      "Ayurvedic hand care that cleanses, softens and relaxes tired hands. A simple way to care for hands that work hard all week.",
+    concerns: ["Tired hands", "Dry skin", "Stress"],
+    involves: ["Hand soak and cleanse", "Ayurvedic massage", "Softening care"],
+    image: img.ritual,
   },
   {
     slug: "foot-revive",

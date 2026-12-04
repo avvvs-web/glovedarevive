@@ -9,9 +9,9 @@ import { categories, treatments, type TreatmentCategory } from "@/content/treatm
 import { itemListLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Ayurvedic Facials, Hair Fall & Scalp Treatments",
+  title: "Ayur-Medi Facials, Hair Fall & Scalp Treatments",
   description:
-    "Explore Gloveda Revive's doctor-led Ayur-Medi facials, hair fall and dandruff treatments, Eye Revive and Foot Revive. Natural Ayurvedic formulations at everyday prices in Kannur.",
+    "Explore Gloveda Revive's doctor-led Ayur-Medi facials, hair fall and dandruff treatments, Eye Revive, Hand Revive and Foot Revive. Ayurveda, enhanced by modern skin and hair care technology in Kannur.",
   path: "/treatments",
 });
 
@@ -22,7 +22,7 @@ export default function TreatmentsPage() {
       <JsonLd data={itemListLd("Gloveda Revive treatments", treatments.map((t) => ({ name: t.name, path: `/treatments/${t.slug}` })))} />
       <PageHero
         title="Ayurvedic facials, hair and scalp treatments"
-        lead="Physician-formulated protocols with authentic Kerala ingredients, for face, hair, eyes and feet."
+        lead="Physician-formulated protocols with authentic Kerala ingredients, for face, hair, eyes, hands and feet."
         trail={[{ name: "Treatments", path: "/treatments" }]}
       >
         <nav aria-label="Jump to category">

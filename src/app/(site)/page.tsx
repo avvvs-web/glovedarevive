@@ -16,7 +16,7 @@ import { faqLd, pageMetadata } from "@/lib/seo";
 const homeMeta = pageMetadata({
   title: "Gloveda Revive | Partner With a 105-Year-Old Ayurveda House",
   description:
-    "Open a Gloveda Revive Ayur-Medi cosmetic clinic, or add a Revive treatment room to your salon, spa or Ayurveda centre. Proprietary formulations from Arya Vaidya Vilasini Vaidya Sala (est. 1921), doctor-supported protocols and training.",
+    "Open a Gloveda Revive Ayur-Medi cosmetic clinic, or add a Gloveda Revive treatment room to your premium Ayurvedic hospital and treatment centre. Proprietary formulations from Arya Vaidya Vilasini Vaidya Sala (est. 1921), doctor-supported protocols and training.",
   path: "/",
 });
 // The home title already carries the brand, so skip the "%s | Gloveda Revive" template.
@@ -40,7 +40,7 @@ export default async function PartnershipHome() {
               <Words text="Bring Gloveda Revive to your town" />
             </h1>
             <p className="lead text-on-ink" data-hero-item suppressHydrationWarning>
-              A 105-year-old Ayurvedic legacy, equipped with formulations, protocols and training.
+              A 105-year Ayurvedic legacy, equipped with time tested formulations, protocols and training.
             </p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4" data-hero-item suppressHydrationWarning>
               <ButtonLink href="#partner" variant="on-ink">
@@ -83,7 +83,7 @@ export default async function PartnershipHome() {
       {/* Who we partner with: Grid */}
       <Section aria-labelledby="pathways-title">
         <div className="grid gap-12">
-          <SectionHead id="pathways-title" title="Four ways to partner" lead={partner.lead} />
+          <SectionHead id="pathways-title" title="Three ways to partner" lead={partner.lead} />
           <FeatureGrid items={partner.pathways} icons={pathwayIcons} />
         </div>
       </Section>
@@ -104,7 +104,7 @@ export default async function PartnershipHome() {
             <TextLink href="#partner" className="text-teal hover:text-on-ink">
               Start a partnership conversation
             </TextLink>
-            <TextLink href="/about" className="text-teal hover:text-on-ink">
+            <TextLink href={site.parentUrl} className="text-teal hover:text-on-ink">
               Read the story of the Vaidya Sala
             </TextLink>
           </div>
@@ -155,7 +155,7 @@ export default async function PartnershipHome() {
             <SectionHead
               id="portfolio-title"
               title={`${treatments.length} treatments, ready to run`}
-              lead="Doctor-led Ayur-Medi facials, hair and scalp therapies and short revive rituals, with our own formulations."
+              lead="Doctor-led Ayur-Medi facial treatments, hair and scalp therapies and revive therapies, with our own formulations."
               className="lg:col-span-8"
             />
             <div className="lg:col-span-4 lg:text-right">
@@ -173,11 +173,11 @@ export default async function PartnershipHome() {
                   </figure>
                   <h3 className="text-title">
                     <Link href={`/treatments#${key}`} className="after:absolute after:inset-0 group-hover:text-accent">
-                      {cat.title}
+                      {cat.pitch.title}
                     </Link>
                   </h3>
                   <p className="text-muted">
-                    {cat.intro} <span className="num whitespace-nowrap">{count} treatments.</span>
+                    {cat.pitch.intro} <span className="num whitespace-nowrap">{count} treatments.</span>
                   </p>
                 </li>
               );
